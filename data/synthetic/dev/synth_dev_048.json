@@ -1,0 +1,127 @@
+{
+  "doc_id": "synth_dev_048",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "distractors",
+    "typos"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.\n\n2. TERMINATION AND PENALTY: Early Terminaton Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\n3. MAINTENANCE CHARGES: Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\n4. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n\n5. TERM AND DURATION: The lease tenure shall be 12 months, commencing on 2026-12-10 and expiring on 2027-12-10.\n\n6. MONTHLY RENT: Monthly license fee for the premises is fixed at Rs. 36,000/-, payable in advance. (Note: the previous occupant paid Rs. 33,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)\n\n7. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of \u20b972,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\n8. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.\n\n9. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        361
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Priya Malhotra",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        361
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 301, Gulmohar Heights, Kothrud, Pune - 411038",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        361
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 36000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rs. 36,000/-, payable in advance. (Note: the previous occupant paid Rs. 33,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)",
+      "char_span": [
+        911,
+        1131
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 72000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b972,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        1154,
+        1379
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-12-10 and expiring on 2027-12-10.",
+      "char_span": [
+        803,
+        892
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        636,
+        779
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        1552,
+        1691
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        1401,
+        1532
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        517,
+        615
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-12-10",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-12-10 and expiring on 2027-12-10.",
+      "char_span": [
+        803,
+        892
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-12-10",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-12-10 and expiring on 2027-12-10.",
+      "char_span": [
+        803,
+        892
+      ]
+    }
+  }
+}

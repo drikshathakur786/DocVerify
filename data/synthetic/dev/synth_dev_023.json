@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_023",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "contradictory_clause"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.\n(2) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of \u20b9135,000, refundable upon peaceful handover of vacant possession.\n(3) Termination and Penalty - Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n(4) Notice Period - After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.\n(5) Monthly Rent - Preliminary draft discussions referenced a monthly sum of Rs. 23,000/-, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rs. 27,000/-.\n(6) Rent Escalation - Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.\n(7) Lock-in Period - Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n(8) Maintenance Charges - All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n(9) Term and Duration - The lease tenure shall be 11 months, commencing on 15/11/2024 and expiring on 15/10/2025.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Ananya Deshmukh",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        339
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        339
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        339
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 27000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rs. 23,000/-, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rs. 27,000/-.",
+      "char_span": [
+        804,
+        984
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 135000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9135,000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        363,
+        496
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15/11/2024 and expiring on 15/10/2025.",
+      "char_span": [
+        1442,
+        1531
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1160,
+        1303
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.",
+      "char_span": [
+        658,
+        784
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 5.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.",
+      "char_span": [
+        1007,
+        1138
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        1330,
+        1417
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        527,
+        637
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-11-15",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15/11/2024 and expiring on 15/10/2025.",
+      "char_span": [
+        1442,
+        1531
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2025-10-15",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15/11/2024 and expiring on 15/10/2025.",
+      "char_span": [
+        1442,
+        1531
+      ]
+    }
+  }
+}

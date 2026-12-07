@@ -1,0 +1,131 @@
+{
+  "doc_id": "synth_dev_011",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "distractors",
+    "typos",
+    "contradictory_clause"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Devika Chatterjee (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038. |\n| Maintenance Charges | Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant. |\n| Monthly Rent | Preliminary draft discussions referenced a monthly sum of Rupees 36,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 40,000/- only. (Note: the previous occupant paid Rs. 37,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.) |\n\nClause 1. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of INR 80000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nClause 2. Rent Escalation: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.\n\nClause 3. Terminaton and Penalty: Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\nClause 4. Lock-in Period: Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n\nClause 5. Notice Period: After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.\n\nClause 6. Term and Duration: The lease tenure shall be 24 months, commencing on 15 December 2024 and expiring on 15-12-2026.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Devika Chatterjee",
+      "evidence_quote": "This residential rental agreement is made between Devika Chatterjee (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        116,
+        414
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Devika Chatterjee (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        116,
+        414
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Devika Chatterjee (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        116,
+        414
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 40000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rupees 36,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 40,000/- only. (Note: the previous occupant paid Rs. 37,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)",
+      "char_span": [
+        559,
+        893
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 80000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 80000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        925,
+        1152
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15 December 2024 and expiring on 15-12-2026.",
+      "char_span": [
+        1805,
+        1900
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1478,
+        1621
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.",
+      "char_span": [
+        1648,
+        1774
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 10.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.",
+      "char_span": [
+        1181,
+        1313
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        441,
+        539
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": [
+        1349,
+        1450
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-12-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15 December 2024 and expiring on 15-12-2026.",
+      "char_span": [
+        1805,
+        1900
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-12-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15 December 2024 and expiring on 15-12-2026.",
+      "char_span": [
+        1805,
+        1900
+      ]
+    }
+  }
+}

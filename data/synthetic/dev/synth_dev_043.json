@@ -1,0 +1,120 @@
+{
+  "doc_id": "synth_dev_043",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091. |\n| Monthly Rent | Monthly license fee for the premises is fixed at Rs. 67,000/-, payable in advance. |\n| Security Deposit | The Tenant has paid an interest-free refundable Security Deposit of INR 201000, refundable upon peaceful handover of vacant possession. |\n\nClause 1. Maintenance Charges: Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\nClause 2. Term and Duration: The lease tenure shall be 24 months, commencing on 2024-08-01 and expiring on 01-08-2026.\n\nClause 3. Termination and Penalty: Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Raghavendra Rao",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        400
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Rohan Joshi",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        400
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        400
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 67000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rs. 67,000/-, payable in advance.",
+      "char_span": [
+        420,
+        502
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 201000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 201000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        526,
+        661
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-08-01 and expiring on 01-08-2026.",
+      "char_span": [
+        826,
+        915
+      ]
+    },
+    "lock_in_months": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "notice_period_days": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        696,
+        795
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "2 months rent liquidated damages",
+      "evidence_quote": "Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.",
+      "char_span": [
+        952,
+        1055
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-08-01",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-08-01 and expiring on 01-08-2026.",
+      "char_span": [
+        826,
+        915
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-08-01",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-08-01 and expiring on 01-08-2026.",
+      "char_span": [
+        826,
+        915
+      ]
+    }
+  }
+}

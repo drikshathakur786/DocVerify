@@ -1,0 +1,120 @@
+{
+  "doc_id": "synth_dev_040",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.\n(2) Term and Duration - The lease tenure shall be 36 months, commencing on 15/09/2025 and expiring on 15-09-2028.\n(3) Termination and Penalty - Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n(4) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of \u20b9134,000, refundable upon peaceful handover of vacant possession.\n(5) Monthly Rent - The Tenant shall pay a monthly rent of INR 67000 on or before the 5th day of every calendar month.\n(6) Rent Escalation - Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Rohan Joshi",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 67000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of INR 67000 on or before the 5th day of every calendar month.",
+      "char_span": [
+        735,
+        833
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 134000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9134,000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        582,
+        715
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/09/2025 and expiring on 15-09-2028.",
+      "char_span": [
+        354,
+        443
+      ]
+    },
+    "lock_in_months": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "notice_period_days": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 10.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.",
+      "char_span": [
+        856,
+        988
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        474,
+        558
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-09-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/09/2025 and expiring on 15-09-2028.",
+      "char_span": [
+        354,
+        443
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-09-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/09/2025 and expiring on 15-09-2028.",
+      "char_span": [
+        354,
+        443
+      ]
+    }
+  }
+}

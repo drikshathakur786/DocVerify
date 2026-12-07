@@ -1,0 +1,127 @@
+{
+  "doc_id": "synth_dev_029",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Aishwarya Menon (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.\n\n2. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\n3. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.\n\n4. TERMINATION AND PENALTY: Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n\n5. MAINTENANCE CHARGES: Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\n6. TERM AND DURATION: The lease tenure shall be 36 months, commencing on 2025-12-15 and expiring on 2028-12-15.\n\n7. MONTHLY RENT: Monthly license fee for the premises is fixed at Rupees 22,000/- only, payable in advance.\n\n8. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rs. 110,000/-, refundable upon peaceful handover of vacant possession.\n\n9. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Prakashchand Jain",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Aishwarya Menon (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Aishwarya Menon",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Aishwarya Menon (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Aishwarya Menon (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 22000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rupees 22,000/- only, payable in advance.",
+      "char_span": [
+        1076,
+        1166
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 110000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 110,000/-, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        1189,
+        1327
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-12-15 and expiring on 2028-12-15.",
+      "char_span": [
+        968,
+        1057
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        390,
+        533
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.",
+      "char_span": [
+        553,
+        679
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        1349,
+        1480
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        845,
+        944
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        709,
+        819
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-12-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-12-15 and expiring on 2028-12-15.",
+      "char_span": [
+        968,
+        1057
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-12-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-12-15 and expiring on 2028-12-15.",
+      "char_span": [
+        968,
+        1057
+      ]
+    }
+  }
+}

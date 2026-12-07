@@ -1,0 +1,120 @@
+{
+  "doc_id": "synth_test_020",
+  "domain": "rental",
+  "split": "test",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n(2) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of Rupees 410,000/- only, refundable upon peaceful handover of vacant possession.\n(3) Term and Duration - The lease tenure shall be 11 months, commencing on 05 November 2026 and expiring on 05-10-2027.\n(4) Monthly Rent - Monthly license fee for the premises is fixed at \u20b941,000, payable in advance.\n(5) Lock-in Period - Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n(6) Termination and Penalty - Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        357
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        357
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        357
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 41000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at \u20b941,000, payable in advance.",
+      "char_span": [
+        667,
+        744
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 410000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 410,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        381,
+        527
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05 November 2026 and expiring on 05-10-2027.",
+      "char_span": [
+        552,
+        647
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        766,
+        909
+      ]
+    },
+    "notice_period_days": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        940,
+        1024
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-11-05",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05 November 2026 and expiring on 05-10-2027.",
+      "char_span": [
+        552,
+        647
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-10-05",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05 November 2026 and expiring on 05-10-2027.",
+      "char_span": [
+        552,
+        647
+      ]
+    }
+  }
+}

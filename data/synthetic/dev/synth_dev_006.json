@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_006",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "contradictory_clause"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081. |\n| Maintenance Charges | All monthly housing society Maintenance charges shall be paid directly by the Landlord. |\n| Monthly Rent | Preliminary draft discussions referenced a monthly sum of \u20b926,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is \u20b930,000. |\n\nClause 1. Termination and Penalty: Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n\nClause 2. Rent Escalation: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.\n\nClause 3. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of Rupees 300,000/- only, refundable upon peaceful handover of vacant possession.\n\nClause 4. Notice Period: After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.\n\nClause 5. Term and Duration: The lease tenure shall be 24 months, commencing on 15/07/2024 and expiring on 15/07/2026.\n\nClause 6. Lock-in Period: Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Suresh Chandra Nair",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        116,
+        397
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        116,
+        397
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        116,
+        397
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 30000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of \u20b926,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is \u20b930,000.",
+      "char_span": [
+        531,
+        701
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 300000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 300,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        1014,
+        1160
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15/07/2024 and expiring on 15/07/2026.",
+      "char_span": [
+        1357,
+        1446
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1474,
+        1618
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        1187,
+        1326
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 5.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.",
+      "char_span": [
+        853,
+        984
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        424,
+        511
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        740,
+        824
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-07-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15/07/2024 and expiring on 15/07/2026.",
+      "char_span": [
+        1357,
+        1446
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-07-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 15/07/2024 and expiring on 15/07/2026.",
+      "char_span": [
+        1357,
+        1446
+      ]
+    }
+  }
+}

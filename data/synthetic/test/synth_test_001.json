@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_test_001",
+  "domain": "rental",
+  "split": "test",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "contradictory_clause"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091. |\n| Term and Duration | The lease tenure shall be 24 months, commencing on 05 July 2026 and expiring on 05/07/2028. |\n| Lock-in Period | Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty. |\n\nClause 1. Rent Escalation: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\nClause 2. Termination and Penalty: Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.\n\nClause 3. Monthly Rent: Preliminary draft discussions referenced a monthly sum of \u20b936,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is \u20b940,000.\n\nClause 4. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of INR 200000, refundable upon peaceful handover of vacant possession.\n\nClause 5. Notice Period: After the lock-in period, either party may terminate this agreement by giving 1 month(s) (30 days) prior written notice to the other party.\n\nClause 6. Maintenance Charges: Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Rajeshwari Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        408
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Pooja Deshpande",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        408
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        408
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 40000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of \u20b936,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is \u20b940,000.",
+      "char_span": [
+        1017,
+        1187
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 200000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 200000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        1217,
+        1352
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 July 2026 and expiring on 05/07/2028.",
+      "char_span": [
+        433,
+        524
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        546,
+        689
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 1 month(s) (30 days) prior written notice to the other party.",
+      "char_span": [
+        1379,
+        1518
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        720,
+        851
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        1551,
+        1650
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "2 months rent liquidated damages",
+      "evidence_quote": "Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.",
+      "char_span": [
+        888,
+        991
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-07-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 July 2026 and expiring on 05/07/2028.",
+      "char_span": [
+        433,
+        524
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-07-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 July 2026 and expiring on 05/07/2028.",
+      "char_span": [
+        433,
+        524
+      ]
+    }
+  }
+}

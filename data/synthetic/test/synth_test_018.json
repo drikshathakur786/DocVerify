@@ -1,0 +1,130 @@
+{
+  "doc_id": "synth_test_018",
+  "domain": "rental",
+  "split": "test",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "distractors",
+    "typos"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020. |\n| Termination and Penalty | Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in. |\n| Rent Escalation | Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent. |\n\nClause 1. Term and Duration: The lease tenure shall be 12 months, commencing on 15-05-2025 and expiring on 15/05/2026.\n\nClause 2. Lock-in Period: Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\nClause 3. Maintenence Charges: All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\nClause 4. Notice Period: After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.\n\nClause 5. Monthly Rent: Monthly license fee for the premises is fixed at \u20b932,000, payable in advance. (Note: the previous occupant paid Rs. 29,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)\n\nClause 6. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of \u20b9192,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        389
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Arjun Nambiar",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        389
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        389
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 32000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at \u20b932,000, payable in advance. (Note: the previous occupant paid Rs. 29,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)",
+      "char_span": [
+        1263,
+        1478
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 192000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9192,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        1508,
+        1734
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15-05-2025 and expiring on 15/05/2026.",
+      "char_span": [
+        691,
+        780
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        808,
+        951
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        1098,
+        1237
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        527,
+        658
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        984,
+        1071
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        420,
+        504
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-05-15",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15-05-2025 and expiring on 15/05/2026.",
+      "char_span": [
+        691,
+        780
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-05-15",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15-05-2025 and expiring on 15/05/2026.",
+      "char_span": [
+        691,
+        780
+      ]
+    }
+  }
+}

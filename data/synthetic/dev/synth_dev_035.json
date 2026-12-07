@@ -1,0 +1,130 @@
+{
+  "doc_id": "synth_dev_035",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "distractors",
+    "contradictory_clause"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020. |\n| Lock-in Period | Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty. |\n| Notice Period | After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party. |\n\nClause 1. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of Rupees 102,000/- only, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nClause 2. Rent Escalation: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.\n\nClause 3. Termination and Penalty: Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n\nClause 4. Term and Duration: The lease tenure shall be 24 months, commencing on 05/07/2025 and expiring on 05 July 2027.\n\nClause 5. Monthly Rent: Preliminary draft discussions referenced a monthly sum of Rupees 13,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 17,000/- only. (Note: the previous occupant paid Rs. 14,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)\n\nClause 6. Maintenance Charges: All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Ananya Deshmukh",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        387
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Priya Malhotra",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        387
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        116,
+        387
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 17000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rupees 13,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 17,000/- only. (Note: the previous occupant paid Rs. 14,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)",
+      "char_span": [
+        1425,
+        1759
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 102000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 102,000/- only, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        731,
+        970
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05/07/2025 and expiring on 05 July 2027.",
+      "char_span": [
+        1308,
+        1399
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        409,
+        552
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.",
+      "char_span": [
+        573,
+        699
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        999,
+        1130
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        1792,
+        1879
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        1167,
+        1277
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-07-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05/07/2025 and expiring on 05 July 2027.",
+      "char_span": [
+        1308,
+        1399
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-07-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05/07/2025 and expiring on 05 July 2027.",
+      "char_span": [
+        1308,
+        1399
+      ]
+    }
+  }
+}

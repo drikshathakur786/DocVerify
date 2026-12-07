@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_018",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [
+    "distractors"
+  ],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.\n\nARTICLE 2 - Lock-in Period\nBoth parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\nARTICLE 3 - Rent Escalation\nUpon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.\n\nARTICLE 4 - Termination and Penalty\nEarly Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n\nARTICLE 5 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of Rs. 110,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nARTICLE 6 - Term and Duration\nThe lease tenure shall be 11 months, commencing on 15 November 2024 and expiring on 2025-10-15.\n\nARTICLE 7 - Maintenance Charges\nAll monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\nARTICLE 8 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 1 month(s) (30 days) prior written notice to the other party.\n\nARTICLE 9 - Monthly Rent\nMonthly license fee for the premises is fixed at Rs. 22,000/-, payable in advance. (Note: the previous occupant paid Rs. 19,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Raghavendra Rao",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        88,
+        353
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Rohan Joshi",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        88,
+        353
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 301, Gulmohar Heights, Kothrud, Pune - 411038",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        88,
+        353
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 22000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rs. 22,000/-, payable in advance. (Note: the previous occupant paid Rs. 19,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)",
+      "char_span": [
+        1539,
+        1759
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 110000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 110,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        866,
+        1097
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15 November 2024 and expiring on 2025-10-15.",
+      "char_span": [
+        1129,
+        1224
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        382,
+        525
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 1 month(s) (30 days) prior written notice to the other party.",
+      "char_span": [
+        1373,
+        1512
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 10.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.",
+      "char_span": [
+        555,
+        687
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        1258,
+        1345
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        725,
+        835
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-11-15",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15 November 2024 and expiring on 2025-10-15.",
+      "char_span": [
+        1129,
+        1224
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2025-10-15",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 15 November 2024 and expiring on 2025-10-15.",
+      "char_span": [
+        1129,
+        1224
+      ]
+    }
+  }
+}

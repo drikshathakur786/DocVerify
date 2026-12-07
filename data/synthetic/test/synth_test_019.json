@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_test_019",
+  "domain": "rental",
+  "split": "test",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "distractors"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at House No. B-44, Second Floor, Greater Kailash Part I, New Delhi - 110048.\n(2) Lock-in Period - Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.\n(3) Termination and Penalty - Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.\n(4) Notice Period - After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.\n(5) Maintenance Charges - Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n(6) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of Rs. 288,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 15,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n(7) Monthly Rent - The Tenant shall pay a monthly rent of Rupees 48,000/- only on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 45,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,500/- per month.)\n(8) Term and Duration - The lease tenure shall be 11 months, commencing on 05/09/2024 and expiring on 05 August 2025.\n(9) Rent Escalation - Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Rajeshwari Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at House No. B-44, Second Floor, Greater Kailash Part I, New Delhi - 110048.",
+      "char_span": [
+        58,
+        349
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Rohan Joshi",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at House No. B-44, Second Floor, Greater Kailash Part I, New Delhi - 110048.",
+      "char_span": [
+        58,
+        349
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "House No. B-44, Second Floor, Greater Kailash Part I, New Delhi - 110048",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at House No. B-44, Second Floor, Greater Kailash Part I, New Delhi - 110048.",
+      "char_span": [
+        58,
+        349
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 48000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of Rupees 48,000/- only on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 45,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,500/- per month.)",
+      "char_span": [
+        1197,
+        1444
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 288000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 288,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 15,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        946,
+        1177
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05/09/2024 and expiring on 05 August 2025.",
+      "char_span": [
+        1469,
+        1562
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        371,
+        515
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.",
+      "char_span": [
+        670,
+        796
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        1585,
+        1716
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        823,
+        922
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "2 months rent liquidated damages",
+      "evidence_quote": "Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.",
+      "char_span": [
+        546,
+        649
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-09-05",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05/09/2024 and expiring on 05 August 2025.",
+      "char_span": [
+        1469,
+        1562
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2025-08-05",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 05/09/2024 and expiring on 05 August 2025.",
+      "char_span": [
+        1469,
+        1562
+      ]
+    }
+  }
+}

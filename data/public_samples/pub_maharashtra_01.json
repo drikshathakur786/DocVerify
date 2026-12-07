@@ -1,0 +1,129 @@
+{
+  "doc_id": "pub_maharashtra_01",
+  "domain": "rental",
+  "split": "public_samples",
+  "layout": "public_template",
+  "noise_tags": [
+    "hand_labeled"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT (MAHARASHTRA FORMAT)\n\nThis Agreement is executed at Pune on 01/05/2025 between Anand Prakash Gokhale (Licensor) and Neha Vivek Sawant (Licensee) for Flat No. 12, Akshay Residency, Baner Road, Pune - 411045.\n\n1. Period: The License shall be for a period of 11 months commencing from 2025-05-01 and ending on 2026-04-01.\n2. License Fee: The Licensee shall pay monthly license fee of Rs. 32,000/- on or before the 5th of each month. Society parking of Rs. 1,500/- is separate.\n3. Deposit: Interest-free refundable security deposit of Rs. 90,000/-.\n4. Lock-in & Notice: Lock-in period is 6 months. Thereafter, 30 days written notice is required by either party.\n5. Maintenance: Monthly society maintenance charges shall be borne by the Licensor.\n6. Escalation: 5% annual escalation upon renewal.\n7. Early Exit: Early termination during lock-in attracts 1 month rent forfeiture.\n",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Anand Prakash Gokhale",
+      "evidence_quote": "This Agreement is executed at Pune on 01/05/2025 between Anand Prakash Gokhale (Licensor) and Neha Vivek Sawant (Licensee) for Flat No. 12, Akshay Residency, Baner Road, Pune - 411045.",
+      "char_span": [
+        50,
+        234
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Neha Vivek Sawant",
+      "evidence_quote": "This Agreement is executed at Pune on 01/05/2025 between Anand Prakash Gokhale (Licensor) and Neha Vivek Sawant (Licensee) for Flat No. 12, Akshay Residency, Baner Road, Pune - 411045.",
+      "char_span": [
+        50,
+        234
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 12, Akshay Residency, Baner Road, Pune - 411045",
+      "evidence_quote": "This Agreement is executed at Pune on 01/05/2025 between Anand Prakash Gokhale (Licensor) and Neha Vivek Sawant (Licensee) for Flat No. 12, Akshay Residency, Baner Road, Pune - 411045.",
+      "char_span": [
+        50,
+        234
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 32000,
+      "evidence_quote": "2. License Fee: The Licensee shall pay monthly license fee of Rs. 32,000/- on or before the 5th of each month. Society parking of Rs. 1,500/- is separate.",
+      "char_span": [
+        347,
+        501
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 90000,
+      "evidence_quote": "3. Deposit: Interest-free refundable security deposit of Rs. 90,000/-.",
+      "char_span": [
+        502,
+        572
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "This Agreement is executed at Pune on 01/05/2025 between Anand Prakash Gokhale (Licensor) and Neha Vivek Sawant (Licensee) for Flat No. 12, Akshay Residency, Baner Road, Pune - 411045.",
+      "char_span": [
+        50,
+        234
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "1. Period: The License shall be for a period of 11 months commencing from 2025-05-01 and ending on 2026-04-01.",
+      "char_span": [
+        236,
+        346
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "4. Lock-in & Notice: Lock-in period is 6 months. Thereafter, 30 days written notice is required by either party.",
+      "char_span": [
+        573,
+        685
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 5.0,
+      "evidence_quote": "LEAVE AND LICENSE AGREEMENT (MAHARASHTRA FORMAT)",
+      "char_span": [
+        0,
+        48
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "LEAVE AND LICENSE AGREEMENT (MAHARASHTRA FORMAT)",
+      "char_span": [
+        0,
+        48
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture",
+      "evidence_quote": "7. Early Exit: Early termination during lock-in attracts 1 month rent forfeiture.",
+      "char_span": [
+        820,
+        901
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-05-01",
+      "evidence_quote": "1. Period: The License shall be for a period of 11 months commencing from 2025-05-01 and ending on 2026-04-01.",
+      "char_span": [
+        236,
+        346
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-04-01",
+      "evidence_quote": "1. Period: The License shall be for a period of 11 months commencing from 2025-05-01 and ending on 2026-04-01.",
+      "char_span": [
+        236,
+        346
+      ]
+    }
+  }
+}

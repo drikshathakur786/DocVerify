@@ -1,0 +1,130 @@
+{
+  "doc_id": "synth_test_012",
+  "domain": "rental",
+  "split": "test",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "typos",
+    "contradictory_clause"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.\n(2) Maintenance Charges - Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n(3) Monthly Rent - Preliminary draft discussions referenced a monthly sum of \u20b939,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is INR 43000.\n(4) Rent Escalation - Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n(5) Securty Depost - The Tenant has paid an interest-free refundable Security Deposit of Rupees 129,000/- only, refundable upon peaceful handover of vacant possession.\n(6) Lock-in Period - Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.\n(7) Term and Duration - The lease tenure shall be 12 months, commencing on 15 November 2026 and expiring on 2027-11-15.\n(8) Terminaton and Penalty - Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n(9) Notice Period - After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Priya Malhotra",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 43000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of \u20b939,000, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is INR 43000.",
+      "char_span": [
+        482,
+        654
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 129000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 129,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        830,
+        976
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15 November 2026 and expiring on 2027-11-15.",
+      "char_span": [
+        1167,
+        1262
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        998,
+        1142
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.",
+      "char_span": [
+        1423,
+        1549
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        677,
+        808
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        364,
+        462
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        1292,
+        1402
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-11-15",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15 November 2026 and expiring on 2027-11-15.",
+      "char_span": [
+        1167,
+        1262
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-11-15",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 15 November 2026 and expiring on 2027-11-15.",
+      "char_span": [
+        1167,
+        1262
+      ]
+    }
+  }
+}

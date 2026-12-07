@@ -1,0 +1,120 @@
+{
+  "doc_id": "synth_dev_042",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.\n(2) Monthly Rent - Monthly license fee for the premises is fixed at INR 16000, payable in advance.\n(3) Term and Duration - The lease tenure shall be 36 months, commencing on 2025-02-05 and expiring on 2028-02-05.\n(4) Termination and Penalty - Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n(5) Lock-in Period - Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n(6) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of Rs. 32,000/-, refundable upon peaceful handover of vacant possession.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Rajeshwari Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Arjun Nambiar",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 301, Gulmohar Heights, Kothrud, Pune - 411038",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        58,
+        329
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 16000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at INR 16000, payable in advance.",
+      "char_span": [
+        349,
+        428
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 32000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 32,000/-, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        846,
+        983
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-02-05 and expiring on 2028-02-05.",
+      "char_span": [
+        453,
+        542
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        679,
+        822
+      ]
+    },
+    "notice_period_days": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        573,
+        657
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-02-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-02-05 and expiring on 2028-02-05.",
+      "char_span": [
+        453,
+        542
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-02-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-02-05 and expiring on 2028-02-05.",
+      "char_span": [
+        453,
+        542
+      ]
+    }
+  }
+}

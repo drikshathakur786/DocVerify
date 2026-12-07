@@ -1,0 +1,120 @@
+{
+  "doc_id": "pub_karnataka_02",
+  "domain": "rental",
+  "split": "public_samples",
+  "layout": "public_template",
+  "noise_tags": [
+    "hand_labeled"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (BENGALURU)\n\nMade between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.\n\nTerm: 11 months from 2025-06-01 to 2026-05-01.\nRent: INR 42000 per month. Security Deposit: INR 200000 refundable.\nNotice Period: 60 days prior notice in writing.\nMaintenance: Tenant shall pay all monthly apartment maintenance charges directly to the association.\nNote: Lock-in period and annual escalation are not applicable and omitted by mutual consent.\n",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Ramesh Babu Gowda",
+      "evidence_quote": "Made between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.",
+      "char_span": [
+        42,
+        189
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Divya Krishnan",
+      "evidence_quote": "Made between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.",
+      "char_span": [
+        42,
+        189
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034",
+      "evidence_quote": "Made between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.",
+      "char_span": [
+        42,
+        189
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 42000,
+      "evidence_quote": "Rent: INR 42000 per month. Security Deposit: INR 200000 refundable.",
+      "char_span": [
+        238,
+        305
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 200000,
+      "evidence_quote": "Rent: INR 42000 per month. Security Deposit: INR 200000 refundable.",
+      "char_span": [
+        238,
+        305
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Term: 11 months from 2025-06-01 to 2026-05-01.",
+      "char_span": [
+        191,
+        237
+      ]
+    },
+    "lock_in_months": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "Made between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.",
+      "char_span": [
+        42,
+        189
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Made between Ramesh Babu Gowda (Owner/Landlord) and Divya Krishnan (Tenant) for House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034.",
+      "char_span": [
+        42,
+        189
+      ]
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-06-01",
+      "evidence_quote": "Term: 11 months from 2025-06-01 to 2026-05-01.",
+      "char_span": [
+        191,
+        237
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-05-01",
+      "evidence_quote": "Term: 11 months from 2025-06-01 to 2026-05-01.",
+      "char_span": [
+        191,
+        237
+      ]
+    }
+  }
+}

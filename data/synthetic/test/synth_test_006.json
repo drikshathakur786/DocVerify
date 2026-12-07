@@ -1,0 +1,121 @@
+{
+  "doc_id": "synth_test_006",
+  "domain": "rental",
+  "split": "test",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "missing_fields",
+    "distractors"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n(2) Lock-in Period - Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.\n(3) Notice Period - After the lock-in period, either party may terminate this agreement by giving 2 month(s) (60 days) prior written notice to the other party.\n(4) Term and Duration - The lease tenure shall be 12 months, commencing on 2025-05-10 and expiring on 10/05/2026.\n(5) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of Rs. 315,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 15,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n(6) Monthly Rent - Monthly license fee for the premises is fixed at Rs. 63,000/-, payable in advance. (Note: the previous occupant paid Rs. 60,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Raghavendra Rao",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        354
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        354
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Raghavendra Rao (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        58,
+        354
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 63000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rs. 63,000/-, payable in advance. (Note: the previous occupant paid Rs. 60,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)",
+      "char_span": [
+        1069,
+        1289
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 315000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 315,000/-, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 15,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        818,
+        1049
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2025-05-10 and expiring on 10/05/2026.",
+      "char_span": [
+        705,
+        794
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        376,
+        520
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 2 month(s) (60 days) prior written notice to the other party.",
+      "char_span": [
+        541,
+        680
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-05-10",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2025-05-10 and expiring on 10/05/2026.",
+      "char_span": [
+        705,
+        794
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-05-10",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2025-05-10 and expiring on 10/05/2026.",
+      "char_span": [
+        705,
+        794
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "doc_id": "synth_dev_045",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "typos",
+    "contradictory_clause"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n\n2. TERM AND DURATION: The lease tenure shall be 11 months, commencing on 01 June 2026 and expiring on 2027-05-01.\n\n3. TERMINATION AND PENALTY: Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n\n4. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.\n\n5. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rupees 590,000/- only, refundable upon peaceful handover of vacant possession.\n\n6. MAINTENANCE CHARGES: Monthly society Maintenence charges shall be shared equally (50% each) between Landlord and Tenant.\n\n7. MONTHLY RENT: Preliminary draft discussions referenced a monthly sum of Rupees 55,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is INR 59000.\n\n8. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n\n9. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Prakashchand Jain",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        384
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Pooja Deshpande",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        384
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        384
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 59000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rupees 55,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is INR 59000.",
+      "char_span": [
+        1079,
+        1264
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 590000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 590,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        789,
+        935
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 01 June 2026 and expiring on 2027-05-01.",
+      "char_span": [
+        408,
+        499
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1285,
+        1428
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        1448,
+        1587
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 5.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.",
+      "char_span": [
+        635,
+        766
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        529,
+        613
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-06-01",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 01 June 2026 and expiring on 2027-05-01.",
+      "char_span": [
+        408,
+        499
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-05-01",
+      "evidence_quote": "The lease tenure shall be 11 months, commencing on 01 June 2026 and expiring on 2027-05-01.",
+      "char_span": [
+        408,
+        499
+      ]
+    }
+  }
+}

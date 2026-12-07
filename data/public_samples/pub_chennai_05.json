@@ -1,0 +1,126 @@
+{
+  "doc_id": "pub_chennai_05",
+  "domain": "rental",
+  "split": "public_samples",
+  "layout": "public_template",
+  "noise_tags": [
+    "hand_labeled"
+  ],
+  "text": "TENANCY AGREEMENT (CHENNAI)\n\nLandlord: Balasubramanian Venkataraman\nTenant: Gayathri Natarajan\nAddress: No. 14, First Street, Velachery, Chennai - 600042.\nDuration: 11 months (2025-07-01 to 2026-06-01).\nRent: Rs. 22,500/- per month. Advance Security Deposit: Rs. 1,00,000/-.\nNotice Period: 45 days written notice. Maintenance charges paid by Landlord.\nEarly termination penalty: Full security deposit forfeiture during 6 months lock-in.\n",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Balasubramanian Venkataraman",
+      "evidence_quote": "Landlord: Balasubramanian Venkataraman",
+      "char_span": [
+        29,
+        67
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Gayathri Natarajan",
+      "evidence_quote": "Tenant: Gayathri Natarajan",
+      "char_span": [
+        68,
+        94
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "No. 14, First Street, Velachery, Chennai - 600042",
+      "evidence_quote": "Address: No. 14, First Street, Velachery, Chennai - 600042.",
+      "char_span": [
+        95,
+        154
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 22500,
+      "evidence_quote": "Rent: Rs. 22,500/- per month. Advance Security Deposit: Rs. 1,00,000/-.",
+      "char_span": [
+        203,
+        274
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 100000,
+      "evidence_quote": "Rent: Rs. 22,500/- per month. Advance Security Deposit: Rs. 1,00,000/-.",
+      "char_span": [
+        203,
+        274
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Duration: 11 months (2025-07-01 to 2026-06-01).",
+      "char_span": [
+        155,
+        202
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Address: No. 14, First Street, Velachery, Chennai - 600042.",
+      "char_span": [
+        95,
+        154
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "Notice Period: 45 days written notice. Maintenance charges paid by Landlord.",
+      "char_span": [
+        275,
+        351
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "Landlord: Balasubramanian Venkataraman",
+      "char_span": [
+        29,
+        67
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early termination penalty: Full security deposit forfeiture during 6 months lock-in.",
+      "char_span": [
+        352,
+        436
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-07-01",
+      "evidence_quote": "Duration: 11 months (2025-07-01 to 2026-06-01).",
+      "char_span": [
+        155,
+        202
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-06-01",
+      "evidence_quote": "Duration: 11 months (2025-07-01 to 2026-06-01).",
+      "char_span": [
+        155,
+        202
+      ]
+    }
+  }
+}

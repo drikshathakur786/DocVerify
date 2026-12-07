@@ -1,0 +1,127 @@
+{
+  "doc_id": "synth_dev_021",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n\nARTICLE 2 - Termination and Penalty\nEarly Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\nARTICLE 3 - Rent Escalation\nUpon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\nARTICLE 4 - Monthly Rent\nMonthly license fee for the premises is fixed at INR 71000, payable in advance.\n\nARTICLE 5 - Maintenance Charges\nRegular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\nARTICLE 6 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of INR 355000, refundable upon peaceful handover of vacant possession.\n\nARTICLE 7 - Lock-in Period\nBoth parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n\nARTICLE 8 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.\n\nARTICLE 9 - Term and Duration\nThe lease tenure shall be 24 months, commencing on 2024-04-15 and expiring on 15 April 2026.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Vikramaditya Mehta",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        382
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Priya Malhotra",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        382
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        382
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 71000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at INR 71000, payable in advance.",
+      "char_span": [
+        709,
+        788
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 355000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 355000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        951,
+        1086
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-04-15 and expiring on 15 April 2026.",
+      "char_span": [
+        1444,
+        1536
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1115,
+        1258
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 45,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 45 days prior written notice to the other party.",
+      "char_span": [
+        1286,
+        1412
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        551,
+        682
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        822,
+        920
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": [
+        420,
+        521
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-04-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-04-15 and expiring on 15 April 2026.",
+      "char_span": [
+        1444,
+        1536
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-04-15",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2024-04-15 and expiring on 15 April 2026.",
+      "char_span": [
+        1444,
+        1536
+      ]
+    }
+  }
+}

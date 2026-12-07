@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_005",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "contradictory_clause"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.\n\n2. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of \u20b9510,000, refundable upon peaceful handover of vacant possession.\n\n3. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\n4. MONTHLY RENT: Preliminary draft discussions referenced a monthly sum of Rupees 47,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 51,000/- only.\n\n5. TERM AND DURATION: The lease tenure shall be 12 months, commencing on 05/01/2025 and expiring on 05-01-2026.\n\n6. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.\n\n7. MAINTENANCE CHARGES: All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\n8. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.\n\n9. TERMINATION AND PENALTY: Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Rajeshwari Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        90,
+        367
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Siddharth Verma",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        90,
+        367
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        90,
+        367
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 51000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rupees 47,000/- only, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rupees 51,000/- only.",
+      "char_span": [
+        706,
+        902
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 510000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9510,000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        390,
+        523
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05/01/2025 and expiring on 05-01-2026.",
+      "char_span": [
+        926,
+        1015
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        544,
+        687
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.",
+      "char_span": [
+        1035,
+        1161
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 5.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 5.0% over the prevailing rent.",
+      "char_span": [
+        1296,
+        1427
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        1187,
+        1274
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        1457,
+        1541
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-01-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05/01/2025 and expiring on 05-01-2026.",
+      "char_span": [
+        926,
+        1015
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-01-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05/01/2025 and expiring on 05-01-2026.",
+      "char_span": [
+        926,
+        1015
+      ]
+    }
+  }
+}

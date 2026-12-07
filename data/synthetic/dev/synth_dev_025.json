@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_025",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "contradictory_clause"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.\n\n2. TERM AND DURATION: The lease tenure shall be 36 months, commencing on 05/07/2025 and expiring on 05 July 2028.\n\n3. MAINTENANCE CHARGES: All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\n4. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rupees 160,000/- only, refundable upon peaceful handover of vacant possession.\n\n5. MONTHLY RENT: Preliminary draft discussions referenced a monthly sum of Rs. 28,000/-, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rs. 32,000/-.\n\n6. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.\n\n7. TERMINATION AND PENALTY: Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.\n\n8. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\n9. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Suresh Chandra Nair",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        362
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Sneha Banerjee",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        362
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 301, Gulmohar Heights, Kothrud, Pune - 411038",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        362
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 32000,
+      "evidence_quote": "Preliminary draft discussions referenced a monthly sum of Rs. 28,000/-, which stands superseded. The agreed monthly rent payable on or before the 5th of each month is Rs. 32,000/-.",
+      "char_span": [
+        778,
+        958
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 160000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 160,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        613,
+        759
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 05/07/2025 and expiring on 05 July 2028.",
+      "char_span": [
+        386,
+        477
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1411,
+        1554
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.",
+      "char_span": [
+        978,
+        1104
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        1259,
+        1390
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        503,
+        590
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "2 months rent liquidated damages",
+      "evidence_quote": "Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.",
+      "char_span": [
+        1134,
+        1237
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-07-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 05/07/2025 and expiring on 05 July 2028.",
+      "char_span": [
+        386,
+        477
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-07-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 05/07/2025 and expiring on 05 July 2028.",
+      "char_span": [
+        386,
+        477
+      ]
+    }
+  }
+}

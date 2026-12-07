@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_010",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [
+    "distractors"
+  ],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Nandini Kapoor (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.\n\nARTICLE 2 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of \u20b9198,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 20,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nARTICLE 3 - Lock-in Period\nBoth parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n\nARTICLE 4 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.\n\nARTICLE 5 - Term and Duration\nThe lease tenure shall be 12 months, commencing on 2026-09-05 and expiring on 05-09-2027.\n\nARTICLE 6 - Monthly Rent\nThe Tenant shall pay a monthly rent of Rs. 66,000/- on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 63,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)\n\nARTICLE 7 - Rent Escalation\nUpon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.\n\nARTICLE 8 - Maintenance Charges\nMonthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\nARTICLE 9 - Termination and Penalty\nEarly Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Nandini Kapoor",
+      "evidence_quote": "This residential rental agreement is made between Nandini Kapoor (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        88,
+        363
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Sneha Banerjee",
+      "evidence_quote": "This residential rental agreement is made between Nandini Kapoor (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        88,
+        363
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015",
+      "evidence_quote": "This residential rental agreement is made between Nandini Kapoor (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        88,
+        363
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 66000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of Rs. 66,000/- on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 63,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)",
+      "char_span": [
+        1107,
+        1346
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 198000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9198,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 20,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        394,
+        620
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-09-05 and expiring on 05-09-2027.",
+      "char_span": [
+        991,
+        1080
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        649,
+        792
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        820,
+        959
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 10.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.",
+      "char_span": [
+        1376,
+        1508
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        1542,
+        1641
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": [
+        1679,
+        1780
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-09-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-09-05 and expiring on 05-09-2027.",
+      "char_span": [
+        991,
+        1080
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-09-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 2026-09-05 and expiring on 05-09-2027.",
+      "char_span": [
+        991,
+        1080
+      ]
+    }
+  }
+}

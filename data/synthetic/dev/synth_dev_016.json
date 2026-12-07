@@ -1,0 +1,126 @@
+{
+  "doc_id": "synth_dev_016",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.\n\n2. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of INR 230000, refundable upon peaceful handover of vacant possession.\n\n3. TERM AND DURATION: The lease tenure shall be 12 months, commencing on 01/10/2025 and expiring on 01-10-2026.\n\n4. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.\n\n5. MAINTENANCE CHARGES: Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\n6. MONTHLY RENT: The Tenant shall pay a monthly rent of INR 46000 on or before the 5th day of every calendar month.\n\n7. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.\n\n8. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Rajeshwari Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        90,
+        366
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Siddharth Verma",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        90,
+        366
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020",
+      "evidence_quote": "This residential rental agreement is made between Rajeshwari Kulkarni (hereinafter referred to as the Landlord/Licensor) and Siddharth Verma (hereinafter referred to as the Tenant/Licensee) for the residential premises at Door No. 18/2, Pearl Enclave, Adyar, Chennai - 600020.",
+      "char_span": [
+        90,
+        366
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 46000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of INR 46000 on or before the 5th day of every calendar month.",
+      "char_span": [
+        935,
+        1033
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 230000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 230000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        389,
+        524
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 01/10/2025 and expiring on 01-10-2026.",
+      "char_span": [
+        548,
+        637
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 11,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 11 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1200,
+        1344
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.",
+      "char_span": [
+        1053,
+        1179
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 10.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 10.0% over the prevailing rent.",
+      "char_span": [
+        659,
+        791
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        817,
+        916
+      ]
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-10-01",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 01/10/2025 and expiring on 01-10-2026.",
+      "char_span": [
+        548,
+        637
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-10-01",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 01/10/2025 and expiring on 01-10-2026.",
+      "char_span": [
+        548,
+        637
+      ]
+    }
+  }
+}

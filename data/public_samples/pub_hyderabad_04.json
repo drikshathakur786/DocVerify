@@ -1,0 +1,126 @@
+{
+  "doc_id": "pub_hyderabad_04",
+  "domain": "rental",
+  "split": "public_samples",
+  "layout": "public_template",
+  "noise_tags": [
+    "hand_labeled"
+  ],
+  "text": "HOUSE RENTAL AGREEMENT (HYDERABAD)\n\nBetween Srinivasulu Reddy (Landlord) and Farhan Ahmed Siddiqui (Tenant) for Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084.\nTenure: 12 months from 2025-03-01 to 2026-03-01.\nMonthly Rent: Rs. 26,000/- per month. Security Deposit: Rs. 52,000/-.\nLock-in: 3 months. Notice period: 30 days.\nEscalation: 7.5% yearly increment. Maintenance: Tenant pays society maintenance.\n",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Srinivasulu Reddy",
+      "evidence_quote": "Between Srinivasulu Reddy (Landlord) and Farhan Ahmed Siddiqui (Tenant) for Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084.",
+      "char_span": [
+        36,
+        169
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Farhan Ahmed Siddiqui",
+      "evidence_quote": "Between Srinivasulu Reddy (Landlord) and Farhan Ahmed Siddiqui (Tenant) for Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084.",
+      "char_span": [
+        36,
+        169
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084",
+      "evidence_quote": "Between Srinivasulu Reddy (Landlord) and Farhan Ahmed Siddiqui (Tenant) for Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084.",
+      "char_span": [
+        36,
+        169
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 26000,
+      "evidence_quote": "Monthly Rent: Rs. 26,000/- per month. Security Deposit: Rs. 52,000/-.",
+      "char_span": [
+        219,
+        288
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 52000,
+      "evidence_quote": "Monthly Rent: Rs. 26,000/- per month. Security Deposit: Rs. 52,000/-.",
+      "char_span": [
+        219,
+        288
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "Tenure: 12 months from 2025-03-01 to 2026-03-01.",
+      "char_span": [
+        170,
+        218
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Tenure: 12 months from 2025-03-01 to 2026-03-01.",
+      "char_span": [
+        170,
+        218
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "Lock-in: 3 months. Notice period: 30 days.",
+      "char_span": [
+        289,
+        331
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Escalation: 7.5% yearly increment. Maintenance: Tenant pays society maintenance.",
+      "char_span": [
+        332,
+        412
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Between Srinivasulu Reddy (Landlord) and Farhan Ahmed Siddiqui (Tenant) for Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084.",
+      "char_span": [
+        36,
+        169
+      ]
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-03-01",
+      "evidence_quote": "Tenure: 12 months from 2025-03-01 to 2026-03-01.",
+      "char_span": [
+        170,
+        218
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-03-01",
+      "evidence_quote": "Tenure: 12 months from 2025-03-01 to 2026-03-01.",
+      "char_span": [
+        170,
+        218
+      ]
+    }
+  }
+}

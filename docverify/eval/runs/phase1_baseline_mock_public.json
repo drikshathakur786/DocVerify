@@ -1,0 +1,531 @@
+{
+  "run_name": "phase1_baseline_mock_public",
+  "split": "public_samples",
+  "provider": "mock",
+  "model": "mock-baseline-v1",
+  "num_docs": 6,
+  "precision": 0.9423,
+  "recall": 0.6712,
+  "f1": 0.784,
+  "exact_match": 0.6712,
+  "overall_accuracy": 0.6667,
+  "grounding_rate": 0.9615,
+  "hallucination_rate": 0.0385,
+  "abstention_precision": 0.1923,
+  "abstention_recall": 1.0,
+  "mean_latency_ms": 0.28,
+  "p95_latency_ms": 0.38,
+  "mean_cost_usd": 0.0,
+  "total_cost_usd": 0.0,
+  "per_field": [
+    {
+      "field_name": "landlord_name",
+      "support": 6,
+      "tp": 2,
+      "fp": 0,
+      "fn": 4,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "exact_match": 0.3333,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "tenant_name",
+      "support": 6,
+      "tp": 2,
+      "fp": 0,
+      "fn": 4,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "exact_match": 0.3333,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "property_address",
+      "support": 6,
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exact_match": 0.0,
+      "grounding_rate": 0.0
+    },
+    {
+      "field_name": "monthly_rent_inr",
+      "support": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "exact_match": 0.6667,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "security_deposit_inr",
+      "support": 6,
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333,
+      "exact_match": 0.8333,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "tenure_months",
+      "support": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": 1.0,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "lock_in_months",
+      "support": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "exact_match": 0.6,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "notice_period_days",
+      "support": 6,
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "exact_match": 0.6667,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "rent_escalation_pct",
+      "support": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": 1.0,
+      "grounding_rate": 0.5
+    },
+    {
+      "field_name": "maintenance_responsibility",
+      "support": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": 1.0,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "termination_penalty",
+      "support": 4,
+      "tp": 2,
+      "fp": 1,
+      "fn": 2,
+      "tn": 2,
+      "precision": 0.6667,
+      "recall": 0.5,
+      "f1": 0.5714,
+      "exact_match": 0.5,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "lease_start_date",
+      "support": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": 1.0,
+      "grounding_rate": 1.0
+    },
+    {
+      "field_name": "lease_end_date",
+      "support": 6,
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "tn": 0,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333,
+      "exact_match": 0.8333,
+      "grounding_rate": 1.0
+    }
+  ],
+  "failures": [
+    {
+      "doc_id": "pub_ahmedabad_06",
+      "field_name": "landlord_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Bhavesh Patel",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_ahmedabad_06",
+      "field_name": "tenant_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Ritu Sharma",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_ahmedabad_06",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Bungalow 8, Suryavanshi Society, Bodakdev, Ahmedabad - 380054",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_ahmedabad_06",
+      "field_name": "notice_period_days",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 30,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_ahmedabad_06",
+      "field_name": "rent_escalation_pct",
+      "failure_type": "ungrounded_quote",
+      "expected_status": "found",
+      "expected_value": 8.0,
+      "predicted_status": "found",
+      "predicted_value": 8.0,
+      "evidence_quote": "8%",
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_chennai_05",
+      "field_name": "landlord_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Balasubramanian Venkataraman",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_chennai_05",
+      "field_name": "tenant_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Gayathri Natarajan",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_chennai_05",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "No. 14, First Street, Velachery, Chennai - 600042",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_chennai_05",
+      "field_name": "monthly_rent_inr",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 22500,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_chennai_05",
+      "field_name": "lock_in_months",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 6,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "landlord_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Sanjay Kumar Bansal",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "tenant_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Kritika Arora",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Second Floor, C-19, Vasant Kunj, New Delhi - 110070",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "security_deposit_inr",
+      "failure_type": "wrong_value",
+      "expected_status": "found",
+      "expected_value": 110000,
+      "predicted_status": "found",
+      "predicted_value": 55000,
+      "evidence_quote": "Deposit): Monthly rent Rs. 55,000",
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "lock_in_months",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 12,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_delhi_03",
+      "field_name": "termination_penalty",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "2 months rent",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_hyderabad_04",
+      "field_name": "landlord_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Srinivasulu Reddy",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_hyderabad_04",
+      "field_name": "tenant_name",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Farhan Ahmed Siddiqui",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_hyderabad_04",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Flat 502, Cyber Pearl View, Kondapur, Hyderabad - 500084",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_hyderabad_04",
+      "field_name": "notice_period_days",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 30,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_karnataka_02",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "House No. 23, 4th Cross, Koramangala 4th Block, Bengaluru - 560034",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_karnataka_02",
+      "field_name": "monthly_rent_inr",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": 42000,
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_maharashtra_01",
+      "field_name": "property_address",
+      "failure_type": "missed_field",
+      "expected_status": "found",
+      "expected_value": "Flat No. 12, Akshay Residency, Baner Road, Pune - 411045",
+      "predicted_status": "not_found",
+      "predicted_value": null,
+      "evidence_quote": null,
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_maharashtra_01",
+      "field_name": "rent_escalation_pct",
+      "failure_type": "ungrounded_quote",
+      "expected_status": "found",
+      "expected_value": 5.0,
+      "predicted_status": "found",
+      "predicted_value": 5.0,
+      "evidence_quote": "5%",
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_maharashtra_01",
+      "field_name": "termination_penalty",
+      "failure_type": "wrong_value",
+      "expected_status": "found",
+      "expected_value": "1 month rent forfeiture",
+      "predicted_status": "found",
+      "predicted_value": "Early termination during lock-in attracts 1 month rent forfeiture",
+      "evidence_quote": "Early Exit: Early termination during lock-in attracts 1 month rent forfeiture",
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    },
+    {
+      "doc_id": "pub_maharashtra_01",
+      "field_name": "lease_end_date",
+      "failure_type": "wrong_value",
+      "expected_status": "found",
+      "expected_value": "2026-04-01",
+      "predicted_status": "found",
+      "predicted_value": "2025-05-01",
+      "evidence_quote": "2025-05-01",
+      "noise_tags": [
+        "hand_labeled"
+      ]
+    }
+  ]
+}

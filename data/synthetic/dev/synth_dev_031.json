@@ -1,0 +1,126 @@
+{
+  "doc_id": "synth_dev_031",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "typos"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.\n\n2. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n\n3. MONTHLY RENT: Monthly license fee for the premises is fixed at Rupees 58,000/- only, payable in advance.\n\n4. TERM AND DURATION: The lease tenure shall be 24 months, commencing on 05 December 2026 and expiring on 2028-12-05.\n\n5. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.\n\n6. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\n7. TERMINATION AND PENALTY: Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\n8. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rs. 580,000/-, refundable upon peaceful handover of vacant possession.\n\n9. MAINTENANCE CHARGES: Monthly society Maintenence charges shall be shared equally (50% each) between Landlord and Tenant.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Ananya Deshmukh",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        357
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Arjun Nambiar",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        357
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 301, Gulmohar Heights, Kothrud, Pune - 411038",
+      "evidence_quote": "This residential rental agreement is made between Ananya Deshmukh (hereinafter referred to as the Landlord/Licensor) and Arjun Nambiar (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 301, Gulmohar Heights, Kothrud, Pune - 411038.",
+      "char_span": [
+        90,
+        357
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 58000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rupees 58,000/- only, payable in advance.",
+      "char_span": [
+        540,
+        630
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 580000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 580,000/-, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        1202,
+        1340
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 December 2026 and expiring on 2028-12-05.",
+      "char_span": [
+        654,
+        749
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        378,
+        521
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.",
+      "char_span": [
+        769,
+        895
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        917,
+        1048
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": null
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": [
+        1078,
+        1179
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-12-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 December 2026 and expiring on 2028-12-05.",
+      "char_span": [
+        654,
+        749
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-12-05",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 05 December 2026 and expiring on 2028-12-05.",
+      "char_span": [
+        654,
+        749
+      ]
+    }
+  }
+}

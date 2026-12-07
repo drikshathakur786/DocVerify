@@ -1,0 +1,120 @@
+{
+  "doc_id": "synth_test_008",
+  "domain": "rental",
+  "split": "test",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Tanvi Kulkarni (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.\n\n2. LOCK-IN PERIOD: Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n\n3. MAINTENANCE CHARGES: All monthly housing society Maintenance charges shall be paid directly by the Landlord.\n\n4. MONTHLY RENT: The Tenant shall pay a monthly rent of Rupees 51,000/- only on or before the 5th day of every calendar month.\n\n5. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rupees 153,000/- only, refundable upon peaceful handover of vacant possession.\n\n6. TERM AND DURATION: The lease tenure shall be 36 months, commencing on 15 December 2025 and expiring on 2028-12-15.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Meenakshi Sundaram",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Tanvi Kulkarni (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Tanvi Kulkarni",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Tanvi Kulkarni (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015",
+      "evidence_quote": "This residential rental agreement is made between Meenakshi Sundaram (hereinafter referred to as the Landlord/Licensor) and Tanvi Kulkarni (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 205, Shanti Vihar, Satellite Road, Ahmedabad - 380015.",
+      "char_span": [
+        90,
+        369
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 51000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of Rupees 51,000/- only on or before the 5th day of every calendar month.",
+      "char_span": [
+        665,
+        774
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 153000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 153,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        797,
+        943
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15 December 2025 and expiring on 2028-12-15.",
+      "char_span": [
+        967,
+        1062
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        390,
+        533
+      ]
+    },
+    "notice_period_days": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "landlord",
+      "evidence_quote": "All monthly housing society Maintenance charges shall be paid directly by the Landlord.",
+      "char_span": [
+        559,
+        646
+      ]
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-12-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15 December 2025 and expiring on 2028-12-15.",
+      "char_span": [
+        967,
+        1062
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-12-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15 December 2025 and expiring on 2028-12-15.",
+      "char_span": [
+        967,
+        1062
+      ]
+    }
+  }
+}

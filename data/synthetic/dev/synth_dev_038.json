@@ -1,0 +1,124 @@
+{
+  "doc_id": "synth_dev_038",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [
+    "missing_fields",
+    "distractors"
+  ],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.\n\nARTICLE 2 - Term and Duration\nThe lease tenure shall be 12 months, commencing on 05-06-2025 and expiring on 2026-06-05.\n\nARTICLE 3 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of \u20b9174,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nARTICLE 4 - Maintenance Charges\nRegular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\nARTICLE 5 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.\n\nARTICLE 6 - Termination and Penalty\nEarly Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.\n\nARTICLE 7 - Monthly Rent\nThe Tenant shall pay a monthly rent of Rs. 29,000/- on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 26,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Suresh Chandra Nair",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        88,
+        365
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Pooja Deshpande",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        88,
+        365
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081",
+      "evidence_quote": "This residential rental agreement is made between Suresh Chandra Nair (hereinafter referred to as the Landlord/Licensor) and Pooja Deshpande (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat 904, Emerald Towers, Madhapur, Hyderabad - 500081.",
+      "char_span": [
+        88,
+        365
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 29000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of Rs. 29,000/- on or before the 5th day of every calendar month. (Note: the previous occupant paid Rs. 26,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,000/- per month.)",
+      "char_span": [
+        1197,
+        1436
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 174000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of \u20b9174,000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        517,
+        743
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05-06-2025 and expiring on 2026-06-05.",
+      "char_span": [
+        397,
+        486
+      ]
+    },
+    "lock_in_months": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.",
+      "char_span": [
+        903,
+        1029
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        777,
+        875
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "2 months rent liquidated damages",
+      "evidence_quote": "Early Termination Penalty: Tenant shall pay 2 months rent as liquidated damages for premature vacating.",
+      "char_span": [
+        1067,
+        1170
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-06-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05-06-2025 and expiring on 2026-06-05.",
+      "char_span": [
+        397,
+        486
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-06-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05-06-2025 and expiring on 2026-06-05.",
+      "char_span": [
+        397,
+        486
+      ]
+    }
+  }
+}

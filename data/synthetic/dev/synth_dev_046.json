@@ -1,0 +1,129 @@
+{
+  "doc_id": "synth_dev_046",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [
+    "typos"
+  ],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.\n\nARTICLE 2 - Term and Duration\nThe lease tenure shall be 24 months, commencing on 2026-04-01 and expiring on 01 April 2028.\n\nARTICLE 3 - Montly Rent\nThe Tenant shall pay a monthly rent of \u20b962,000 on or before the 5th day of every calendar month.\n\nARTICLE 4 - Termination and Penalty\nEarly Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.\n\nARTICLE 5 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of INR 310000, refundable upon peaceful handover of vacant possession.\n\nARTICLE 6 - Lock-in Period\nBoth parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n\nARTICLE 7 - Rent Escalation\nUpon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.\n\nARTICLE 8 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.\n\nARTICLE 9 - Maintenance Charges\nRegular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Prakashchand Jain",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        88,
+        377
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Priya Malhotra",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        88,
+        377
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Priya Malhotra (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        88,
+        377
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 62000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of \u20b962,000 on or before the 5th day of every calendar month.",
+      "char_span": [
+        527,
+        623
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 310000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 310000, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        793,
+        928
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 24,
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2026-04-01 and expiring on 01 April 2028.",
+      "char_span": [
+        409,
+        501
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        957,
+        1100
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 30,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 30 days prior written notice to the other party.",
+      "char_span": [
+        1289,
+        1415
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        1130,
+        1261
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        1449,
+        1547
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Full security deposit forfeiture",
+      "evidence_quote": "Early Termination Penalty: Security deposit shall be forfeited in full upon breach of lock-in period.",
+      "char_span": [
+        661,
+        762
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2026-04-01",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2026-04-01 and expiring on 01 April 2028.",
+      "char_span": [
+        409,
+        501
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-04-01",
+      "evidence_quote": "The lease tenure shall be 24 months, commencing on 2026-04-01 and expiring on 01 April 2028.",
+      "char_span": [
+        409,
+        501
+      ]
+    }
+  }
+}

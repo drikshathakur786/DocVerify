@@ -1,0 +1,130 @@
+{
+  "doc_id": "synth_dev_009",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "compact_agreement",
+  "noise_tags": [
+    "distractors",
+    "typos"
+  ],
+  "text": "FLAT RENTAL AGREEMENT\n\n(1) Parties and Demised Premises - This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.\n(2) Maintenence Charges - Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n(3) Termination and Penalty - Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n(4) Notice Period - After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.\n(5) Lock-in Period - Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.\n(6) Rent Escalation - Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n(7) Security Deposit - The Tenant has paid an interest-free refundable Security Deposit of Rupees 315,000/- only, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 20,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n(8) Monthly Rent - Monthly license fee for the premises is fixed at \u20b963,000, payable in advance. (Note: the previous occupant paid Rs. 60,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,500/- per month.)\n(9) Term and Duration - The lease tenure shall be 36 months, commencing on 2025-06-05 and expiring on 2028-06-05.\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Vikramaditya Mehta",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Sneha Banerjee",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Sneha Banerjee (hereinafter referred to as the Tenant/Licensee) for the residential premises at Apartment 7B, Sea Breeze CHS, Bandra West, Mumbai - 400050.",
+      "char_span": [
+        58,
+        337
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 63000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at \u20b963,000, payable in advance. (Note: the previous occupant paid Rs. 60,000/- in 2023, and optional covered car parking is charged separately at Rs. 2,500/- per month.)",
+      "char_span": [
+        1327,
+        1542
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 315000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 315,000/- only, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 20,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        1068,
+        1307
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-06-05 and expiring on 2028-06-05.",
+      "char_span": [
+        1567,
+        1656
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 0,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 0 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        747,
+        890
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 60,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 60 days prior written notice to the other party.",
+      "char_span": [
+        599,
+        725
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        913,
+        1044
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        364,
+        463
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        494,
+        578
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-06-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-06-05 and expiring on 2028-06-05.",
+      "char_span": [
+        1567,
+        1656
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2028-06-05",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 2025-06-05 and expiring on 2028-06-05.",
+      "char_span": [
+        1567,
+        1656
+      ]
+    }
+  }
+}

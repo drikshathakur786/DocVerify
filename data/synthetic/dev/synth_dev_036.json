@@ -1,0 +1,126 @@
+{
+  "doc_id": "synth_dev_036",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "tabular_summary",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "RESIDENTIAL RENTAL AGREEMENT (SUMMARY & CLAUSES)\n\n| Clause | Terms |\n| --- | --- |\n| Parties and Demised Premises | This residential rental agreement is made between Harishankar Iyer (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091. |\n| Notice Period | After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party. |\n| Rent Escalation | Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent. |\n\nClause 1. Security Deposit: The Tenant has paid an interest-free refundable Security Deposit of Rs. 132,000/-, refundable upon peaceful handover of vacant possession.\n\nClause 2. Lock-in Period: Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.\n\nClause 3. Monthly Rent: The Tenant shall pay a monthly rent of Rs. 66,000/- on or before the 5th day of every calendar month.\n\nClause 4. Maintenance Charges: Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\nClause 5. Term and Duration: The lease tenure shall be 12 months, commencing on 05 April 2025 and expiring on 05-04-2026.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Harishankar Iyer",
+      "evidence_quote": "This residential rental agreement is made between Harishankar Iyer (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        409
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Karthik Subramanian",
+      "evidence_quote": "This residential rental agreement is made between Harishankar Iyer (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        409
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091",
+      "evidence_quote": "This residential rental agreement is made between Harishankar Iyer (hereinafter referred to as the Landlord/Licensor) and Karthik Subramanian (hereinafter referred to as the Tenant/Licensee) for the residential premises at Unit 601, Green Park Apartments, Salt Lake Sector V, Kolkata - 700091.",
+      "char_span": [
+        116,
+        409
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 66000,
+      "evidence_quote": "The Tenant shall pay a monthly rent of Rs. 66,000/- on or before the 5th day of every calendar month.",
+      "char_span": [
+        1090,
+        1191
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 132000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rs. 132,000/-, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        755,
+        893
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 12,
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05 April 2025 and expiring on 05-04-2026.",
+      "char_span": [
+        1353,
+        1445
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 6,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 6 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        921,
+        1064
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 3 month(s) (90 days) prior written notice to the other party.",
+      "char_span": [
+        430,
+        569
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        592,
+        723
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        1224,
+        1322
+      ]
+    },
+    "termination_penalty": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2025-04-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05 April 2025 and expiring on 05-04-2026.",
+      "char_span": [
+        1353,
+        1445
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2026-04-05",
+      "evidence_quote": "The lease tenure shall be 12 months, commencing on 05 April 2025 and expiring on 05-04-2026.",
+      "char_span": [
+        1353,
+        1445
+      ]
+    }
+  }
+}

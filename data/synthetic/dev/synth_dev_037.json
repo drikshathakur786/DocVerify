@@ -1,0 +1,130 @@
+{
+  "doc_id": "synth_dev_037",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "lease_deed",
+  "noise_tags": [
+    "distractors",
+    "typos"
+  ],
+  "text": "RESIDENTIAL LEASE DEED\n----------------------\n\nARTICLE 1 - Parties and Demised Premises\nThis residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Nikhil Agarwal (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n\nARTICLE 2 - Term and Duration\nThe lease tenure shall be 36 months, commencing on 10/05/2024 and expiring on 10 May 2027.\n\nARTICLE 3 - Rent Escalation\nUpon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.\n\nARTICLE 4 - Notice Period\nAfter the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.\n\nARTICLE 5 - Maintenence Charges\nMonthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.\n\nARTICLE 6 - Security Deposit\nThe Tenant has paid an interest-free refundable Security Deposit of INR 142000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.\n\nARTICLE 7 - Termination and Penalty\nEarly Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.\n\nARTICLE 8 - Monthly Rent\nMonthly license fee for the premises is fixed at Rupees 71,000/- only, payable in advance. (Note: the previous occupant paid Rs. 68,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)\n\nARTICLE 9 - Lock-in Period\nBoth parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Prakashchand Jain",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Nikhil Agarwal (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        381
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Nikhil Agarwal",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Nikhil Agarwal (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        381
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Prakashchand Jain (hereinafter referred to as the Landlord/Licensor) and Nikhil Agarwal (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        88,
+        381
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 71000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rupees 71,000/- only, payable in advance. (Note: the previous occupant paid Rs. 68,000/- in 2023, and optional covered car parking is charged separately at Rs. 1,500/- per month.)",
+      "char_span": [
+        1385,
+        1613
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 142000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of INR 142000, refundable upon peaceful handover of vacant possession. One-time brokerage charges of Rs. 12,000/- and stamp duty of Rs. 1,500/- are non-refundable.",
+      "char_span": [
+        982,
+        1210
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 10/05/2024 and expiring on 10 May 2027.",
+      "char_span": [
+        413,
+        503
+      ]
+    },
+    "lock_in_months": {
+      "status": "found",
+      "value": 3,
+      "evidence_quote": "Both parties agree to a minimum lock-in period of 3 months from the commencement date during which neither party may terminate without penalty.",
+      "char_span": [
+        1642,
+        1785
+      ]
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.",
+      "char_span": [
+        692,
+        818
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 7.5,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 7.5% over the prevailing rent.",
+      "char_span": [
+        533,
+        664
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "shared",
+      "evidence_quote": "Monthly society Maintenance charges shall be shared equally (50% each) between Landlord and Tenant.",
+      "char_span": [
+        852,
+        951
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "Remaining lock-in or 1 month rent",
+      "evidence_quote": "Early Termination Penalty: Penalty equal to remaining lock-in period rent or 1 month rent, whichever is lower.",
+      "char_span": [
+        1248,
+        1358
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-05-10",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 10/05/2024 and expiring on 10 May 2027.",
+      "char_span": [
+        413,
+        503
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-05-10",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 10/05/2024 and expiring on 10 May 2027.",
+      "char_span": [
+        413,
+        503
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "doc_id": "synth_dev_026",
+  "domain": "rental",
+  "split": "dev",
+  "layout": "leave_and_license",
+  "noise_tags": [
+    "missing_fields"
+  ],
+  "text": "LEAVE AND LICENSE AGREEMENT\n===========================\n\n1. PARTIES AND DEMISED PREMISES: This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.\n\n2. SECURITY DEPOSIT: The Tenant has paid an interest-free refundable Security Deposit of Rupees 310,000/- only, refundable upon peaceful handover of vacant possession.\n\n3. RENT ESCALATION: Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.\n\n4. TERM AND DURATION: The lease tenure shall be 36 months, commencing on 15/07/2024 and expiring on 15/07/2027.\n\n5. TERMINATION AND PENALTY: Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.\n\n6. MONTHLY RENT: Monthly license fee for the premises is fixed at Rs. 31,000/-, payable in advance.\n\n7. NOTICE PERIOD: After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.\n\n8. MAINTENANCE CHARGES: Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.\n\nIN WITNESS WHEREOF the parties have signed this agreement on the date written above.",
+  "ground_truth": {
+    "landlord_name": {
+      "status": "found",
+      "value": "Vikramaditya Mehta",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        381
+      ]
+    },
+    "tenant_name": {
+      "status": "found",
+      "value": "Rohan Joshi",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        381
+      ]
+    },
+    "property_address": {
+      "status": "found",
+      "value": "Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038",
+      "evidence_quote": "This residential rental agreement is made between Vikramaditya Mehta (hereinafter referred to as the Landlord/Licensor) and Rohan Joshi (hereinafter referred to as the Tenant/Licensee) for the residential premises at Flat No. 402, Lotus Residency, 12th Main, Indiranagar, Bengaluru - 560038.",
+      "char_span": [
+        90,
+        381
+      ]
+    },
+    "monthly_rent_inr": {
+      "status": "found",
+      "value": 31000,
+      "evidence_quote": "Monthly license fee for the premises is fixed at Rs. 31,000/-, payable in advance.",
+      "char_span": [
+        949,
+        1031
+      ]
+    },
+    "security_deposit_inr": {
+      "status": "found",
+      "value": 310000,
+      "evidence_quote": "The Tenant has paid an interest-free refundable Security Deposit of Rupees 310,000/- only, refundable upon peaceful handover of vacant possession.",
+      "char_span": [
+        404,
+        550
+      ]
+    },
+    "tenure_months": {
+      "status": "found",
+      "value": 36,
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/07/2024 and expiring on 15/07/2027.",
+      "char_span": [
+        727,
+        816
+      ]
+    },
+    "lock_in_months": {
+      "status": "not_found",
+      "value": null,
+      "evidence_quote": null,
+      "char_span": null
+    },
+    "notice_period_days": {
+      "status": "found",
+      "value": 90,
+      "evidence_quote": "After the lock-in period, either party may terminate this agreement by giving 90 days prior written notice to the other party.",
+      "char_span": [
+        1051,
+        1177
+      ]
+    },
+    "rent_escalation_pct": {
+      "status": "found",
+      "value": 8.0,
+      "evidence_quote": "Upon renewal after each 12-month cycle, the monthly rent shall be subject to an annual escalation of 8.0% over the prevailing rent.",
+      "char_span": [
+        572,
+        703
+      ]
+    },
+    "maintenance_responsibility": {
+      "status": "found",
+      "value": "tenant",
+      "evidence_quote": "Regular monthly society Maintenance charges and utility bills shall be borne solely by the Tenant.",
+      "char_span": [
+        1203,
+        1301
+      ]
+    },
+    "termination_penalty": {
+      "status": "found",
+      "value": "1 month rent forfeiture during lock-in",
+      "evidence_quote": "Early Termination Penalty: Forfeiture of 1 month rent for early exit during lock-in.",
+      "char_span": [
+        846,
+        930
+      ]
+    },
+    "lease_start_date": {
+      "status": "found",
+      "value": "2024-07-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/07/2024 and expiring on 15/07/2027.",
+      "char_span": [
+        727,
+        816
+      ]
+    },
+    "lease_end_date": {
+      "status": "found",
+      "value": "2027-07-15",
+      "evidence_quote": "The lease tenure shall be 36 months, commencing on 15/07/2024 and expiring on 15/07/2027.",
+      "char_span": [
+        727,
+        816
+      ]
+    }
+  }
+}
