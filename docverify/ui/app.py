@@ -1,4 +1,4 @@
-"""Streamlit UI for DocVerify: glassmorphic, mobile-responsive evidence & QA workspace."""
+"""Streamlit UI for DocVerify: warm editorial glassmorphism, mobile-first evidence & QA."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+_LOGO_PNG_PATH = _REPO_ROOT / "docs" / "assets" / "docverify_logo.png"
 API_URL = os.getenv("DOCVERIFY_API_URL", "http://localhost:8000")
 
 _FIELD_LABELS: dict[str, str] = {
@@ -63,159 +64,185 @@ Article 6 - Notice & Penalty: 60 days prior written notice post lock-in. Early T
 # Backward-compatible alias used in tests
 _SAMPLE_CONTRACT = _SAMPLE_BENGALURU
 
+_LOGO_SVG_INLINE = """
+<svg width="42" height="42" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="#14532D"/>
+  <path d="M35 28C35 25.7909 36.7909 24 39 24H71L89 42V92C89 94.2091 87.2091 96 85 96H39C36.7909 96 35 94.2091 35 92V28Z" fill="#F7F5F0"/>
+  <path d="M71 24V38C71 40.2091 72.7909 42 75 42H89L71 24Z" fill="#D6D3CD"/>
+  <rect x="45" y="50" width="34" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.78"/>
+  <rect x="45" y="61" width="26" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
+  <rect x="45" y="72" width="20" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
+  <circle cx="88" cy="86" r="22" fill="#0B2E1A"/>
+  <circle cx="88" cy="86" r="18.5" fill="#D97706"/>
+  <path d="M80.5 86.2L85.6 91.2L96.2 80.5" stroke="#FFFBEB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
+
+_ICONS: dict[str, str] = {
+    "check": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    "minus": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+    "alert": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    "file": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    "clock": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+}
+
 _CUSTOM_CSS = """
 <style>
-  /* Deep obsidian canvas with subtle ambient cyan/indigo glow */
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
   .stApp {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background:
-      radial-gradient(900px 480px at 8% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
-      radial-gradient(760px 440px at 95% 4%, rgba(99, 102, 241, 0.14), transparent 55%),
-      #090e1a;
-    color: #f1f5f9;
+      radial-gradient(880px 460px at 6% -4%, rgba(20, 83, 45, 0.08), transparent 60%),
+      radial-gradient(740px 420px at 96% 2%, rgba(217, 119, 6, 0.08), transparent 55%),
+      #F6F4EE;
+    color: #18181B;
   }
 
   .block-container {
     max-width: 1120px;
-    padding-top: 1.5rem;
+    padding-top: 1.4rem;
     padding-bottom: 3rem;
   }
 
-  /* Hide noisy default Streamlit header bar chrome while keeping menu accessible */
   header[data-testid="stHeader"] {
     background: transparent;
   }
 
-  /* Glass hero banner */
+  /* Frosted editorial glass header */
   .dv-hero {
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.72));
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 18px;
-    padding: 1.35rem 1.5rem;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(24, 24, 27, 0.09);
+    border-radius: 20px;
+    padding: 1.35rem 1.55rem;
     margin-bottom: 1.15rem;
-    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+    box-shadow: 0 12px 34px rgba(24, 24, 27, 0.06);
   }
   .dv-hero-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
   .dv-brand {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    flex-wrap: wrap;
+    gap: 0.85rem;
   }
   .dv-title {
-    font-size: 1.75rem;
-    font-weight: 800;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 2.05rem;
+    font-weight: 400;
     letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 60%, #818cf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #14532D;
+    line-height: 1;
     margin: 0;
   }
-  .dv-badge {
+  .dv-tagline-chip {
     font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #14532D;
+    background: rgba(20, 83, 45, 0.08);
+    border: 1px solid rgba(20, 83, 45, 0.22);
     padding: 0.22rem 0.6rem;
     border-radius: 999px;
   }
   .dv-runtime-pill {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    color: #cbd5e1;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    padding: 0.34rem 0.75rem;
+    color: #3F3F46;
+    background: rgba(246, 244, 238, 0.85);
+    border: 1px solid rgba(24, 24, 27, 0.10);
+    padding: 0.36rem 0.78rem;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
+    gap: 0.45rem;
   }
   .dv-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 8px #22c55e;
+    background: #15803D;
     display: inline-block;
   }
   .dv-dot-mock {
-    background: #f59e0b;
-    box-shadow: 0 0 8px #f59e0b;
+    background: #D97706;
   }
   .dv-subtitle {
-    margin: 0.55rem 0 0 0;
-    color: #cbd5e1;
+    margin: 0.7rem 0 0 0;
+    color: #3F3F46;
     font-size: 0.95rem;
-    line-height: 1.45;
+    line-height: 1.5;
   }
   .dv-disclaimer {
     margin-top: 0.45rem;
-    color: #64748b;
-    font-size: 0.78rem;
+    color: #71717A;
+    font-size: 0.77rem;
   }
 
-  /* Responsive KPI grid */
+  /* Responsive KPI strip */
   .dv-kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 0.75rem;
-    margin: 0.75rem 0 1.15rem 0;
+    margin: 0.8rem 0 1.2rem 0;
   }
   .dv-kpi {
-    background: rgba(17, 24, 39, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 14px;
-    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    border-radius: 16px;
+    padding: 0.9rem 1.05rem;
+    box-shadow: 0 6px 20px rgba(24, 24, 27, 0.04);
   }
-  .dv-kpi-label {
+  .dv-kpi-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #94a3b8;
-    font-weight: 600;
+    color: #71717A;
+    font-weight: 700;
   }
   .dv-kpi-val {
-    font-size: 1.45rem;
+    font-size: 1.55rem;
     font-weight: 800;
-    margin-top: 0.22rem;
-    color: #f8fafc;
+    margin-top: 0.28rem;
+    color: #18181B;
   }
-  .dv-kpi-green { border-top: 2px solid #22c55e; }
-  .dv-kpi-amber { border-top: 2px solid #f59e0b; }
-  .dv-kpi-purple { border-top: 2px solid #a855f7; }
-  .dv-kpi-cyan { border-top: 2px solid #38bdf8; }
+  .dv-kpi-green { border-left: 3px solid #14532D; }
+  .dv-kpi-amber { border-left: 3px solid #D97706; }
+  .dv-kpi-crimson { border-left: 3px solid #991B1B; }
+  .dv-kpi-ink { border-left: 3px solid #3F3F46; }
 
-  /* Responsive Field Cards Grid */
+  /* Responsive Field Cards */
   .dv-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
     gap: 0.85rem;
     margin-top: 0.65rem;
   }
   .dv-card {
-    background: rgba(17, 24, 39, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 14px;
-    padding: 0.95rem 1.05rem;
-    transition: border-color 0.2s ease, transform 0.15s ease;
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 6px 18px rgba(24, 24, 27, 0.04);
+    transition: transform 0.15s ease, border-color 0.2s ease;
   }
   .dv-card:hover {
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(20, 83, 45, 0.35);
+    transform: translateY(-1px);
   }
   .dv-card-head {
     display: flex;
@@ -227,105 +254,117 @@ _CUSTOM_CSS = """
   .dv-card-title {
     font-size: 0.84rem;
     font-weight: 700;
-    color: #cbd5e1;
+    color: #3F3F46;
   }
   .dv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
     font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 0.16rem 0.52rem;
+    padding: 0.18rem 0.55rem;
     border-radius: 999px;
     white-space: nowrap;
   }
   .dv-pill-found {
-    color: #4ade80;
-    background: rgba(34, 197, 94, 0.14);
-    border: 1px solid rgba(34, 197, 94, 0.38);
+    color: #14532D;
+    background: rgba(20, 83, 45, 0.10);
+    border: 1px solid rgba(20, 83, 45, 0.25);
   }
   .dv-pill-not_found {
-    color: #fbbf24;
-    background: rgba(245, 158, 11, 0.14);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #B45309;
+    background: rgba(217, 119, 6, 0.11);
+    border: 1px solid rgba(217, 119, 6, 0.28);
   }
   .dv-pill-needs_review {
-    color: #c084fc;
-    background: rgba(168, 85, 247, 0.15);
-    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #991B1B;
+    background: rgba(153, 27, 27, 0.10);
+    border: 1px solid rgba(153, 27, 27, 0.28);
   }
   .dv-card-value {
     font-size: 1.12rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #18181B;
     word-break: break-word;
     margin-bottom: 0.45rem;
   }
   .dv-card-muted {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-style: italic;
-    color: #64748b;
+    color: #71717A;
     margin-bottom: 0.35rem;
   }
   .dv-card-quote {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.77rem;
-    line-height: 1.45;
-    color: #94a3b8;
-    background: rgba(9, 14, 26, 0.65);
-    border-left: 2px solid #38bdf8;
-    padding: 0.45rem 0.6rem;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: #3F3F46;
+    background: rgba(246, 244, 238, 0.9);
+    border-left: 2.5px solid #D97706;
+    padding: 0.48rem 0.65rem;
     border-radius: 6px;
     word-break: break-word;
   }
   .dv-card-meta {
-    margin-top: 0.42rem;
+    margin-top: 0.48rem;
     font-size: 0.74rem;
-    color: #64748b;
+    color: #71717A;
   }
 
-  /* Citation card for Ask Mode */
   .dv-citation {
-    background: rgba(17, 24, 39, 0.7);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-left: 3px solid #38bdf8;
-    border-radius: 10px;
-    padding: 0.7rem 0.9rem;
-    margin-top: 0.5rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(24, 24, 27, 0.09);
+    border-left: 3px solid #14532D;
+    border-radius: 12px;
+    padding: 0.75rem 0.95rem;
+    margin-top: 0.55rem;
     font-size: 0.86rem;
-    color: #e2e8f0;
+    color: #18181B;
   }
 
-  /* Polish Streamlit tabs & buttons */
+  /* Refine native Streamlit buttons & inputs */
   button[data-baseweb="tab"] {
     font-weight: 600 !important;
-    border-radius: 10px 10px 0 0 !important;
+    color: #3F3F46 !important;
+  }
+  button[data-baseweb="tab"][aria-selected="true"] {
+    color: #14532D !important;
   }
   .stButton > button[kind="primary"] {
-    background: linear-gradient(90deg, #0284c7, #4f46e5) !important;
-    border: none !important;
-    color: #ffffff !important;
+    background: #14532D !important;
+    border: 1px solid #0B2E1A !important;
+    color: #F7F5F0 !important;
     font-weight: 700 !important;
-    border-radius: 10px !important;
+    border-radius: 11px !important;
     min-height: 44px !important;
+    box-shadow: 0 6px 16px rgba(20, 83, 45, 0.18);
+  }
+  .stButton > button[kind="primary"]:hover {
+    background: #166534 !important;
   }
   .stButton > button {
-    border-radius: 10px !important;
+    border-radius: 11px !important;
     min-height: 42px !important;
+    border: 1px solid rgba(24, 24, 27, 0.12) !important;
+    background: rgba(255, 255, 255, 0.78) !important;
+    color: #18181B !important;
   }
 
-  /* Mobile responsiveness (phones <= 768px) */
+  /* Mobile viewport adaptation */
   @media (max-width: 768px) {
     .block-container {
       padding-left: 0.85rem !important;
       padding-right: 0.85rem !important;
-      padding-top: 0.85rem !important;
+      padding-top: 0.8rem !important;
     }
     .dv-hero {
       padding: 1rem 1.05rem;
-      border-radius: 14px;
+      border-radius: 16px;
     }
     .dv-title {
-      font-size: 1.42rem;
+      font-size: 1.65rem;
     }
     .dv-card-grid {
       grid-template-columns: 1fr;
@@ -363,15 +402,20 @@ def _get_secret(key: str) -> str | None:
 
 
 def render_hero_html(provider: str, model: str, mode_label: str) -> str:
-    """Render the glassmorphic top header card with runtime badge and disclaimer."""
+    """Render the frosted editorial glass header with bespoke SVG logo and runtime badge."""
     dot_cls = "dv-dot dv-dot-mock" if provider == "mock" else "dv-dot"
-    runtime_text = html.escape(f"{mode_label} • {provider} / {model}")
+    runtime_text = html.escape(f"{mode_label} · {provider} / {model}")
     return f"""
     <div class="dv-hero">
       <div class="dv-hero-top">
         <div class="dv-brand">
-          <h1 class="dv-title">DocVerify</h1>
-          <span class="dv-badge">Grounded Extraction</span>
+          {_LOGO_SVG_INLINE}
+          <div>
+            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+              <h1 class="dv-title">DocVerify</h1>
+              <span class="dv-tagline-chip">Verified Clauses</span>
+            </div>
+          </div>
         </div>
         <div class="dv-runtime-pill">
           <span class="{dot_cls}"></span>
@@ -379,9 +423,9 @@ def render_hero_html(provider: str, model: str, mode_label: str) -> str:
         </div>
       </div>
       <p class="dv-subtitle">
-        Extracts structured contract terms, verifies every value against verbatim source quotes, and abstains when evidence is missing.
+        Extracts contract terms, proves every value against verbatim source text, and abstains when evidence is missing.
       </p>
-      <div class="dv-disclaimer">Informational use only — DocVerify does not provide legal advice.</div>
+      <div class="dv-disclaimer">Informational analysis only — does not constitute legal advice.</div>
     </div>
     """
 
@@ -392,23 +436,23 @@ def render_kpi_grid_html(
     review_cnt: int,
     latency_ms: float,
 ) -> str:
-    """Render a 4-card CSS Grid KPI strip that adapts cleanly to mobile (2x2) and desktop (4x1)."""
+    """Render a 4-card CSS Grid KPI strip adapting between 4x1 desktop and 2x2 mobile."""
     return f"""
     <div class="dv-kpi-grid">
       <div class="dv-kpi dv-kpi-green">
-        <div class="dv-kpi-label">Grounded</div>
+        <div class="dv-kpi-head">{_ICONS['check']} <span>Grounded</span></div>
         <div class="dv-kpi-val">{found_cnt}</div>
       </div>
       <div class="dv-kpi dv-kpi-amber">
-        <div class="dv-kpi-label">Abstained</div>
+        <div class="dv-kpi-head">{_ICONS['minus']} <span>Abstained</span></div>
         <div class="dv-kpi-val">{abstained_cnt}</div>
       </div>
-      <div class="dv-kpi dv-kpi-purple">
-        <div class="dv-kpi-label">Needs Review</div>
+      <div class="dv-kpi dv-kpi-crimson">
+        <div class="dv-kpi-head">{_ICONS['alert']} <span>Review Queue</span></div>
         <div class="dv-kpi-val">{review_cnt}</div>
       </div>
-      <div class="dv-kpi dv-kpi-cyan">
-        <div class="dv-kpi-label">Latency</div>
+      <div class="dv-kpi dv-kpi-ink">
+        <div class="dv-kpi-head">{_ICONS['clock']} <span>Latency</span></div>
         <div class="dv-kpi-val">{latency_ms:.0f} ms</div>
       </div>
     </div>
@@ -416,19 +460,19 @@ def render_kpi_grid_html(
 
 
 def render_field_cards_html(fields: dict[str, dict[str, Any]], status_filter: str = "all") -> str:
-    """Render responsive glassmorphic cards for extracted contract fields."""
+    """Render responsive frosted glass cards for extracted contract fields."""
     cards: list[str] = []
-    status_labels = {
-        "found": "Grounded",
-        "not_found": "Not Found",
-        "needs_review": "Needs Review",
+    status_meta = {
+        "found": ("Grounded", _ICONS["check"]),
+        "not_found": ("Not Found", _ICONS["minus"]),
+        "needs_review": ("Needs Review", _ICONS["alert"]),
     }
     for fname, entry in fields.items():
         status = str(entry.get("status", "not_found"))
         if status_filter != "all" and status != status_filter:
             continue
         label = html.escape(_FIELD_LABELS.get(fname, fname.replace("_", " ").title()))
-        pill = html.escape(status_labels.get(status, status))
+        pill_text, icon_svg = status_meta.get(status, (status, _ICONS["file"]))
         pill_cls = f"dv-pill dv-pill-{html.escape(status)}"
 
         if status == "found" and entry.get("value") is not None:
@@ -451,13 +495,13 @@ def render_field_cards_html(fields: dict[str, dict[str, Any]], status_filter: st
         if page:
             meta_parts.append(f"Page {int(page)}")
         if status == "found":
-            meta_parts.append(f"Conf {conf:.0%}")
+            meta_parts.append(f"Confidence {conf:.0%}")
         meta_html = f'<div class="dv-card-meta">{" · ".join(meta_parts)}</div>'
 
         cards.append(
             f'<div class="dv-card">'
             f'<div class="dv-card-head"><span class="dv-card-title">{label}</span>'
-            f'<span class="{pill_cls}">{pill}</span></div>'
+            f'<span class="{pill_cls}">{icon_svg}<span>{html.escape(pill_text)}</span></span></div>'
             f"{val_html}{quote_html}{meta_html}</div>"
         )
 
@@ -469,11 +513,11 @@ def render_field_cards_html(fields: dict[str, dict[str, Any]], status_filter: st
 def render_highlighted_source(text: str, spans: list[tuple[int, int, str]]) -> str:
     """Render HTML-safe document text with `<mark>` highlights for verified evidence spans."""
     container_style = (
-        "max-height: 460px; overflow-y: auto; border: 1px solid rgba(148,163,184,0.22); "
-        "padding: 14px; border-radius: 12px; background: rgba(9, 14, 26, 0.85); "
-        "color: #e2e8f0; white-space: pre-wrap; word-break: break-word; "
-        "font-family: ui-monospace, SFMono-Regular, Menlo, monospace; "
-        "font-size: 0.84rem; line-height: 1.55;"
+        "max-height: 460px; overflow-y: auto; border: 1px solid rgba(24,24,27,0.12); "
+        "padding: 15px; border-radius: 14px; background: #FCFBF8; "
+        "color: #18181B; white-space: pre-wrap; word-break: break-word; "
+        "font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; "
+        "font-size: 0.83rem; line-height: 1.6;"
     )
     if not spans:
         return f"<div style='{container_style}'>{html.escape(text)}</div>"
@@ -491,8 +535,8 @@ def render_highlighted_source(text: str, spans: list[tuple[int, int, str]]) -> s
         snippet = html.escape(text[start:end])
         parts.append(
             f"<mark title='{html.escape(label)}' "
-            "style='background: rgba(56, 189, 248, 0.24); color: #f8fafc; "
-            "border-bottom: 2px solid #38bdf8; padding: 1px 4px; border-radius: 4px;'>"
+            "style='background: rgba(251, 191, 36, 0.34); color: #18181B; "
+            "border-bottom: 2px solid #D97706; padding: 1px 4px; border-radius: 4px;'>"
             f"{snippet}</mark>"
         )
         cursor = end
@@ -695,9 +739,9 @@ def _resolve_review(
 
 def _render_extract_tab(remote_ok: bool, domain: str) -> None:
     col_s1, col_s2 = st.columns(2)
-    if col_s1.button("Sample 1: Bengaluru Agreement (Missing Lock-in + Superseded Rent)", use_container_width=True):
+    if col_s1.button("Sample 1: Bengaluru Agreement (Superseded Rent + Missing Lock-in)", use_container_width=True):
         st.session_state["sample_text"] = _SAMPLE_BENGALURU
-    if col_s2.button("Sample 2: Delhi Lease Deed (Full Clauses + Escalation)", use_container_width=True):
+    if col_s2.button("Sample 2: Delhi Lease Deed (Complete Clauses)", use_container_width=True):
         st.session_state["sample_text"] = _SAMPLE_DELHI
 
     uploaded = st.file_uploader("Upload contract (PDF or TXT)", type=["pdf", "txt"])
@@ -705,7 +749,7 @@ def _render_extract_tab(remote_ok: bool, domain: str) -> None:
         "Or paste contract text",
         value=st.session_state.get("sample_text", ""),
         height=165,
-        placeholder="Paste an Indian residential rental agreement or click a sample above...",
+        placeholder="Paste an Indian residential rental agreement or select a sample above...",
     )
 
     if st.button("Verify & Extract Terms", type="primary", use_container_width=True):
@@ -792,7 +836,7 @@ def _render_extract_tab(remote_ok: bool, domain: str) -> None:
 def _render_ask_tab(remote_ok: bool) -> None:
     active_doc_id = st.session_state.get("active_doc_id")
     if not active_doc_id:
-        st.info("Extract a document in the first tab first to unlock Grounded Ask Mode.")
+        st.info("Extract a document in the first tab first to use Grounded Ask Mode.")
         return
 
     st.caption("Ask Mode answers only from retrieved clauses and refuses unsupported questions.")
@@ -801,7 +845,7 @@ def _render_ask_tab(remote_ok: bool) -> None:
         st.session_state["ask_q"] = "What is the monthly rent?"
     if q2.button("What is the notice period?", use_container_width=True):
         st.session_state["ask_q"] = "What is the notice period?"
-    if q3.button("Is there a pet fee? (Test Refusal)", use_container_width=True):
+    if q3.button("Is there a pet fee? (Refusal test)", use_container_width=True):
         st.session_state["ask_q"] = "What is the pet vaccination fee?"
 
     question = st.text_input(
@@ -853,9 +897,10 @@ def _render_review_tab(remote_ok: bool) -> None:
 
 
 def main() -> None:
+    page_icon = str(_LOGO_PNG_PATH) if _LOGO_PNG_PATH.exists() else None
     st.set_page_config(
         page_title="DocVerify — Grounded Contract Verification",
-        page_icon="🛡️",
+        page_icon=page_icon,
         layout="wide",
         initial_sidebar_state="collapsed",
     )
