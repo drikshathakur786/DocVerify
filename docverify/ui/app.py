@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -101,9 +102,10 @@ def _get_local_runtime() -> dict[str, Any]:
         OPENAI_API_KEY=openai_key,
         GEMINI_API_KEY=gemini_key,
     )
+    db_path = Path(tempfile.gettempdir()) / "docverify_streamlit.db"
     return {
         "settings": settings,
-        "storage": StorageRepository("sqlite:///docverify_streamlit.db"),
+        "storage": StorageRepository(f"sqlite:///{db_path}"),
         "retriever": HybridRetriever(embedder=HashingEmbedder()),
         "llm": LLMClient(settings=settings),
         "mock_fn": (lambda d, ctx, fns: mock_pipeline_extractor(d, ctx, fns, strict_model=True))
