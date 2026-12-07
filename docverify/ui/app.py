@@ -4,12 +4,31 @@ from __future__ import annotations
 
 import html
 import os
+import sys
+from pathlib import Path
 from typing import Any
 
 import httpx
 import streamlit as st
 
+# Ensure repo root is importable when launched via `streamlit run docverify/ui/app.py`.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 API_URL = os.getenv("DOCVERIFY_API_URL", "http://localhost:8000")
+
+
+def _get_secret(key: str) -> str | None:
+    """Safely read an environment variable or Streamlit secret without crashing if unconfigured."""
+    env_val = os.getenv(key)
+    if env_val:
+        return env_val
+    try:
+        val = st.secrets.get(key)
+        return str(val) if val else None
+    except Exception:
+        return None
 
 
 def render_highlighted_source(text: str, spans: list[tuple[int, int, str]]) -> str:
@@ -44,21 +63,21 @@ def render_highlighted_source(text: str, spans: list[tuple[int, int, str]]) -> s
 
 
 @st.cache_resource
-def _get_local_runtime():
+def _get_local_runtime() -> dict[str, Any]:
     """Initialize in-process DocVerify runtime for standalone Streamlit Cloud hosting."""
     from docverify.core.chunking import chunk_document
     from docverify.core.config import Settings
     from docverify.core.domain import domain_registry
     from docverify.core.llm import LLMClient
+    from docverify.core.mock_extractor import mock_pipeline_extractor
     from docverify.core.retrieval import HashingEmbedder, HybridRetriever
     from docverify.core.storage import StorageRepository
     from docverify.domains.rental.validators import register_rental_domain
-    from docverify.eval.ablations import mock_pipeline_extractor
 
     register_rental_domain()
 
-    groq_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY", None) if hasattr(st, "secrets") else os.getenv("GROQ_API_KEY")
-    openai_key = os.getenv("OPENAI_API_KEY") or st.secrets.get("OPENAI_API_KEY", None) if hasattr(st, "secrets") else os.getenv("OPENAI_API_KEY")
+    groq_key = _get_secret("GROQ_API_KEY")
+    openai_key = _get_secret("OPENAI_API_KEY")
 
     if groq_key:
         provider = "groq"
@@ -94,7 +113,7 @@ def _check_remote_api() -> dict[str, Any] | None:
     if os.getenv("DOCVERIFY_STANDALONE", "").lower() in {"1", "true", "yes"}:
         return None
     try:
-        resp = httpx.get(f"{API_URL}/health", timeout=2.0)
+        resp = httpx.get(f"{API_URL}/health", timeout=1.5)
         resp.raise_for_status()
         return resp.json()
     except Exception:
@@ -262,6 +281,8 @@ def main() -> None:
         else:
             rt = _get_local_runtime()
             st.info(f"Standalone Mode ({rt['llm'].provider} / {rt['llm'].model})")
+            if rt["llm"].provider == "mock":
+                st.caption("Tip: Add GROQ_API_KEY in Streamlit Secrets for live LLM extraction.")
 
     tab_extract, tab_ask, tab_review = st.tabs(["Extract & Evidence", "Ask Mode", "Review Queue"])
 
@@ -323,7 +344,7 @@ def main() -> None:
                 }
                 for fname, entry in fields.items()
             ]
-            st.dataframe(rows, use_container_width=True)
+            st.dataframe(rows, width="stretch")
 
             doc_text = _get_doc_text(remote_ok, active_doc_id)
             focus_field = st.selectbox(

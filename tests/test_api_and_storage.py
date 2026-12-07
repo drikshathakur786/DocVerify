@@ -99,3 +99,25 @@ def test_render_highlighted_source_escapes_html_and_marks_spans() -> None:
     assert "<script>" not in html_out
     assert "<mark" in html_out
     assert "Rent is Rs. 25,000/-" in html_out
+
+
+def test_streamlit_standalone_runtime_without_secrets(tmp_path: Path, monkeypatch) -> None:
+    from docverify.ui import app as ui_app
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert ui_app._get_secret("GROQ_API_KEY") is None
+
+    ui_app._get_local_runtime.clear()
+    rt = ui_app._get_local_runtime()
+    rt["storage"] = StorageRepository(f"sqlite:///{tmp_path / 'st_test.db'}")
+    monkeypatch.setattr(ui_app, "_get_local_runtime", lambda: rt)
+
+    ing = ui_app._ingest(remote_ok=False, domain="rental", text=ui_app._SAMPLE_CONTRACT)
+    doc_id = ing["doc_id"]
+    out = ui_app._extract(False, doc_id, "rental")
+    assert out["result"]["fields"]["monthly_rent_inr"]["value"] == 28000
+
+    ask_res = ui_app._ask(False, doc_id, "What is the monthly rent?")
+    assert ask_res["status"] == "answered"
+    assert isinstance(ui_app._list_review(False), list)
