@@ -1,39 +1,38 @@
 # DocVerify Architecture
 
-> **Disclaimer:** DocVerify is an informational document verification system and does not provide legal advice.
+> **Disclaimer:** DocVerify is an informational tool only and does not provide legal advice.
 
-## High-Level Design
+## System Overview
 
 DocVerify separates a **domain-agnostic core** (`docverify/core/`) from pluggable **domain packs** (`docverify/domains/<domain>/`).
-A domain pack is simply a Pydantic v2 schema, extraction prompt builder, normalization rules, and deterministic cross-field validators.
-
-## Pipeline Diagram (Phase 1 Baseline + Target Full Pipeline)
+A domain pack consists of a Pydantic v2 schema, extraction prompt builder, normalization rules, and deterministic cross-field validators.
 
 ```mermaid
 flowchart LR
-    D["Input Document (PDF / Text)"] --> P1{"Phase 1 Baseline"}
-    P1 -->|"Single LLM Call (No Retrieval/Verifier)"| B["BaselineExtractor"]
-    B --> E["Eval Harness (EM, F1, Grounding, Abstention)"]
-
-    D -->|"Phase 2+: Parse & Chunk"| PA["PyMuPDF / Clause Chunker"]
-    PA --> RET["Hybrid Retrieval (Qdrant + BM25 + RRF)"]
-    RET --> EXT["LangGraph: Retrieve -> Extract"]
-    EXT --> VER["Verify (Fuzzy Quote + Rules + LLM Judge)"]
-    VER -->|"Pass"| FIN["Finalize Output (Grounded + Provenance)"]
-    VER -->|"Fail"| REP["Repair Loop (Retry Once w/ Error Reason)"]
-    REP -->|"Fixed"| FIN
-    REP -->|"Still Unverified"| AB["Abstain (not_found) / Review Queue"]
-    FIN --> E
-    AB --> E
+    IN["Document Input (PDF / Text)"] --> PARSE["Parser (PyMuPDF + pdfplumber fallback)"]
+    PARSE --> CHUNK["Clause-Aware Chunker (with Recursive Fallback)"]
+    CHUNK --> IDX["Hybrid Index (Qdrant + BM25)"]
+    IDX --> RET["Retrieve (Dense + BM25 + RRF)"]
+    RET --> EXT["Extract (Provider-Agnostic LLM Client)"]
+    EXT --> VER["Verify (Rapidfuzz >= 90 + Rules + LLM Judge)"]
+    VER -->|"All Fields Pass"| FIN["Finalize Grounded Output"]
+    VER -->|"Failures (First Pass)"| REP["Repair Node (Failure Reason + Alt Chunks)"]
+    REP --> VER
+    VER -->|"Still Fails"| AB["Abstain (not_found) or Review Queue"]
+    FIN --> DB[("SQLite (Documents, Runs, Review Queue)")]
+    AB --> DB
+    DB --> API["FastAPI Service"]
+    API --> UI["Streamlit UI (Highlights, Ask Mode, Review)"]
 ```
 
-## Phase 1 Module Responsibilities
+## Module Map
 
-- `docverify/core/config.py`: Pydantic `BaseSettings` loading `.env` safely with `SecretStr`.
-- `docverify/core/logging.py`: JSON structured logging carrying `request_id` via `contextvars`.
-- `docverify/core/schemas.py`: `FieldResult[T]`, `DocumentRecord`, `ExtractionResult`, `LLMCallMetrics`.
-- `docverify/core/domain.py`: Abstract `DomainSpec` and `DomainRegistry`.
-- `docverify/core/llm.py`: Provider-agnostic `LLMClient` (Groq / OpenAI / Mock) with backoff retries and token/cost telemetry.
-- `docverify/core/baseline.py`: Single-call `BaselineExtractor` benchmark.
-- `docverify/domains/rental/`: Indian residential rental schema, prompts, normalization, and sanity validators.
-- `docverify/eval/`: Deterministic synthetic agreement generator (`dev` + held-out `test`), public-style samples, metrics engine, and CLI runner.
+- `docverify/core/parsing.py`: PyMuPDF primary PDF extraction with `pdfplumber` fallback and SHA-256 content-addressed IDs for idempotent ingestion.
+- `docverify/core/chunking.py`: Clause/heading boundary chunking with recursive overlap splitting and exact `(char_start, char_end)` provenance.
+- `docverify/core/retrieval.py`: `BAAI/bge-small-en-v1.5` (and deterministic `HashingEmbedder`) + Qdrant payload-filtered dense search + `rank_bm25` + Reciprocal Rank Fusion (RRF).
+- `docverify/core/verify.py`: Exact + `rapidfuzz` (`>= 90`) quote grounding, domain rule validation, and LLM-as-judge entailment check.
+- `docverify/core/graph.py`: LangGraph `StateGraph` (`retrieve -> extract -> verify -> repair -> finalize`) guaranteeing ungrounded values never finalize as `found`.
+- `docverify/core/ask.py`: Grounded Q&A returning verified citations or refusing when retrieval/grounding lacks support.
+- `docverify/core/storage.py`: SQLAlchemy 2.0 SQLite repository for documents, extraction runs, and human review queue items.
+- `docverify/api/app.py` & `docverify/ui/app.py`: FastAPI endpoints with `X-Request-ID` middleware and Streamlit UI with source highlighting, Ask mode, and review queue actions.
+- `docverify/eval/`: Synthetic dataset generator (`dev` + held-out `test`), public-style samples, metrics engine, retrieval eval (`Recall@k`), ablation runner, `KMeans` failure clustering, and CI quality gate.
