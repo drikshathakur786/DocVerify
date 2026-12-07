@@ -51,6 +51,13 @@ class Settings(BaseSettings):
     env: str = Field(default="dev", alias="DOCVERIFY_ENV")
     log_level: str = Field(default="INFO", alias="DOCVERIFY_LOG_LEVEL")
     data_dir: Path = Field(default=Path("data"), alias="DOCVERIFY_DATA_DIR")
+    database_url: str = Field(default="sqlite:///docverify.db", alias="DOCVERIFY_DATABASE_URL")
+    qdrant_url: str | None = Field(default=None, alias="QDRANT_URL")
+    qdrant_api_key: SecretStr | None = Field(default=None, alias="QDRANT_API_KEY")
+    embedding_model: str = Field(
+        default="BAAI/bge-small-en-v1.5", alias="DOCVERIFY_EMBEDDING_MODEL"
+    )
+    use_local_bge: bool = Field(default=False, alias="DOCVERIFY_USE_LOCAL_BGE")
 
 
 @lru_cache(maxsize=1)

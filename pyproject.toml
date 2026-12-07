@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docverify"
-version = "0.1.0"
+version = "0.2.0"
 description = "Grounded document extraction with verification, abstention, and evaluation."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +13,22 @@ dependencies = [
     "pydantic-settings>=2.2,<3.0",
     "httpx>=0.27,<1.0",
     "python-dotenv>=1.0,<2.0",
+    "sqlalchemy>=2.0,<3.0",
+    "pymupdf>=1.24,<2.0",
+    "pdfplumber>=0.11,<1.0",
+    "sentence-transformers>=3.0,<4.0",
+    "qdrant-client>=1.11,<2.0",
+    "rank-bm25>=0.2.2,<1.0",
+    "langgraph>=0.2,<1.0",
+    "rapidfuzz>=3.9,<4.0",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "python-multipart>=0.0.9,<1.0",
+    "streamlit>=1.38,<2.0",
+    "pandas>=2.2,<3.0",
+    "numpy>=1.26,<3.0",
+    "scikit-learn>=1.5,<2.0",
+    "matplotlib>=3.9,<4.0",
 ]
 
 [project.optional-dependencies]
