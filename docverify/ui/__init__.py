@@ -1,1 +1,1 @@
-"""Streamlit UI package (Phase 4)."""
+"""Streamlit UI package."""

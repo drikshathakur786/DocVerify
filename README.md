@@ -2,6 +2,8 @@
 
 Extract structured terms from long contracts, prove every value against verbatim source text, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
 
+**Live Demo:** https://d0cverify.streamlit.app/
+
 > **Disclaimer:** DocVerify is an informational tool only and does not provide legal advice.
 
 ![How DocVerify Works](docs/assets/docverify_concept.gif)
@@ -49,14 +51,12 @@ uvicorn docverify.api.app:app --reload
 streamlit run docverify/ui/app.py
 ```
 
-### Deploy
+### Docker
 
-- **Streamlit Community Cloud (fastest free demo):** Point to `docverify/ui/app.py` and add `GROQ_API_KEY` in Streamlit Secrets — the UI runs standalone in-process when no remote API URL is set.
-- **Docker / Split Production (`Render` / `Fly.io` + `Qdrant Cloud`):**
-  ```bash
-  cp .env.example .env
-  docker compose up --build
-  ```
+```bash
+cp .env.example .env
+docker compose up --build
+```
 
 ### Checks & Eval
 

@@ -281,8 +281,6 @@ def main() -> None:
         else:
             rt = _get_local_runtime()
             st.info(f"Standalone Mode ({rt['llm'].provider} / {rt['llm'].model})")
-            if rt["llm"].provider == "mock":
-                st.caption("Tip: Add GROQ_API_KEY in Streamlit Secrets for live LLM extraction.")
 
     tab_extract, tab_ask, tab_review = st.tabs(["Extract & Evidence", "Ask Mode", "Review Queue"])
 

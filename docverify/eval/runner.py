@@ -26,7 +26,7 @@ def _naive_mock_extractor_response(_system_prompt: str, user_prompt: str) -> str
     """Deterministic naive mock baseline simulating a fast single-pass extractor.
 
     Intentionally exhibits realistic baseline errors (e.g., picking distractor numbers,
-    skipping superseded figures, or omitting quotes) so Phase 2+ gains are measurable
+    skipping superseded figures, or omitting quotes) so retrieval and verification gains are measurable
     offline when no API key is configured.
     """
     marker = "DOCUMENT TEXT:\n<<<\n"

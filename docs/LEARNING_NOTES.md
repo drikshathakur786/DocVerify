@@ -166,7 +166,7 @@ Separating the FastAPI backend from Streamlit keeps business logic testable via 
 
 ### Trade-offs
 - **Pro:** Clean REST boundary, idempotent ingestion, and XSS-safe HTML source highlighting (`html.escape` before `<mark>`).
-- **Con:** SQLite works great for single-node portfolios and tests, whereas high-concurrency production deployments would swap `DOCVERIFY_DATABASE_URL` to PostgreSQL.
+- **Con:** SQLite works great for single-node deployments and tests, whereas high-concurrency production systems would swap `DOCVERIFY_DATABASE_URL` to PostgreSQL.
 
 ### Interview Questions
 1. **How do you ensure highlighted source text in the UI isn't vulnerable to HTML/XSS injection?**

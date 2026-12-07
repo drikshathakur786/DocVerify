@@ -26,7 +26,7 @@ def _strip_json_fences(raw: str) -> str:
 
 
 class BaselineExtractor:
-    """Naive single-LLM-call extractor used as the Phase 1 benchmark."""
+    """Naive single-LLM-call extractor used as the baseline benchmark."""
 
     def __init__(
         self,
