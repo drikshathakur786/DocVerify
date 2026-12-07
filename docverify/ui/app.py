@@ -78,10 +78,14 @@ def _get_local_runtime() -> dict[str, Any]:
 
     groq_key = _get_secret("GROQ_API_KEY")
     openai_key = _get_secret("OPENAI_API_KEY")
+    gemini_key = _get_secret("GEMINI_API_KEY")
 
     if groq_key:
         provider = "groq"
         model = "llama-3.3-70b-versatile"
+    elif gemini_key:
+        provider = "gemini"
+        model = "gemini-2.5-flash"
     elif openai_key:
         provider = "openai"
         model = "gpt-4o-mini"
@@ -95,6 +99,7 @@ def _get_local_runtime() -> dict[str, Any]:
         DOCVERIFY_LLM_MODEL=model,
         GROQ_API_KEY=groq_key,
         OPENAI_API_KEY=openai_key,
+        GEMINI_API_KEY=gemini_key,
     )
     return {
         "settings": settings,

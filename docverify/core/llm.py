@@ -23,16 +23,20 @@ MODEL_COST_PER_1M_TOKENS: dict[str, tuple[float, float]] = {
     "llama-3.1-8b-instant": (0.05, 0.08),
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
+    "gemini-2.5-flash": (0.15, 0.60),
+    "gemini-2.0-flash": (0.10, 0.40),
 }
 
 PROVIDER_ENDPOINTS: dict[str, str] = {
     "groq": "https://api.groq.com/openai/v1/chat/completions",
     "openai": "https://api.openai.com/v1/chat/completions",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
 }
 
 DEFAULT_MODELS: dict[str, str] = {
     "groq": "llama-3.3-70b-versatile",
     "openai": "gpt-4o-mini",
+    "gemini": "gemini-2.5-flash",
     "mock": "mock-baseline-v1",
 }
 
@@ -90,6 +94,8 @@ class LLMClient:
             return self._settings.groq_api_key.get_secret_value()
         if self.provider == "openai" and self._settings.openai_api_key:
             return self._settings.openai_api_key.get_secret_value()
+        if self.provider == "gemini" and self._settings.gemini_api_key:
+            return self._settings.gemini_api_key.get_secret_value()
         return None
 
     def complete(

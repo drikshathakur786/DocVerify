@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-LLMProvider = Literal["groq", "openai", "mock"]
+LLMProvider = Literal["groq", "openai", "gemini", "mock"]
 
 
 class Settings(BaseSettings):
@@ -47,6 +47,7 @@ class Settings(BaseSettings):
 
     groq_api_key: SecretStr | None = Field(default=None, alias="GROQ_API_KEY")
     openai_api_key: SecretStr | None = Field(default=None, alias="OPENAI_API_KEY")
+    gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
 
     env: str = Field(default="dev", alias="DOCVERIFY_ENV")
     log_level: str = Field(default="INFO", alias="DOCVERIFY_LOG_LEVEL")
