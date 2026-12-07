@@ -124,8 +124,10 @@ def test_streamlit_standalone_runtime_without_secrets(tmp_path: Path, monkeypatc
 
     hero_html = ui_app.render_hero_html("groq", "llama-3.3-70b-versatile", "Standalone")
     assert "DocVerify" in hero_html
+    assert not any(line.startswith("    ") for line in hero_html.splitlines())
     kpi_html = ui_app.render_kpi_grid_html(5, 3, 1, 12.4)
     assert "Grounded" in kpi_html and "12 ms" in kpi_html
+    assert not any(line.startswith("    ") for line in kpi_html.splitlines())
     cards_html = ui_app.render_field_cards_html(
         {
             "monthly_rent_inr": {

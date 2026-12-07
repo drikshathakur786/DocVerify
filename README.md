@@ -6,7 +6,7 @@
 
 Extract structured terms from long contracts, prove every value against verbatim source text, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
 
-**Live Demo:** https://d0cverify.streamlit.app/
+**Live Demo:** https://docverify-ai.streamlit.app/
 
 > **Disclaimer:** DocVerify is an informational tool only and does not provide legal advice.
 

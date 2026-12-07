@@ -64,19 +64,26 @@ Article 6 - Notice & Penalty: 60 days prior written notice post lock-in. Early T
 # Backward-compatible alias used in tests
 _SAMPLE_CONTRACT = _SAMPLE_BENGALURU
 
-_LOGO_SVG_INLINE = """
+def _compact_html(markup: str) -> str:
+    """Strip indentation and blank lines so Streamlit Markdown never renders HTML as code."""
+    return "\n".join(line.strip() for line in markup.splitlines() if line.strip())
+
+
+_LOGO_SVG_INLINE = _compact_html(
+    """
 <svg width="42" height="42" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="#14532D"/>
-  <path d="M35 28C35 25.7909 36.7909 24 39 24H71L89 42V92C89 94.2091 87.2091 96 85 96H39C36.7909 96 35 94.2091 35 92V28Z" fill="#F7F5F0"/>
-  <path d="M71 24V38C71 40.2091 72.7909 42 75 42H89L71 24Z" fill="#D6D3CD"/>
-  <rect x="45" y="50" width="34" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.78"/>
-  <rect x="45" y="61" width="26" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
-  <rect x="45" y="72" width="20" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
-  <circle cx="88" cy="86" r="22" fill="#0B2E1A"/>
-  <circle cx="88" cy="86" r="18.5" fill="#D97706"/>
-  <path d="M80.5 86.2L85.6 91.2L96.2 80.5" stroke="#FFFBEB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="6" width="116" height="116" rx="28" fill="#14532D"/>
+<path d="M35 28C35 25.7909 36.7909 24 39 24H71L89 42V92C89 94.2091 87.2091 96 85 96H39C36.7909 96 35 94.2091 35 92V28Z" fill="#F7F5F0"/>
+<path d="M71 24V38C71 40.2091 72.7909 42 75 42H89L71 24Z" fill="#D6D3CD"/>
+<rect x="45" y="50" width="34" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.78"/>
+<rect x="45" y="61" width="26" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
+<rect x="45" y="72" width="20" height="4.5" rx="2.25" fill="#18181B" fill-opacity="0.38"/>
+<circle cx="88" cy="86" r="22" fill="#0B2E1A"/>
+<circle cx="88" cy="86" r="18.5" fill="#D97706"/>
+<path d="M80.5 86.2L85.6 91.2L96.2 80.5" stroke="#FFFBEB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
+)
 
 _ICONS: dict[str, str] = {
     "check": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -405,29 +412,29 @@ def render_hero_html(provider: str, model: str, mode_label: str) -> str:
     """Render the frosted editorial glass header with bespoke SVG logo and runtime badge."""
     dot_cls = "dv-dot dv-dot-mock" if provider == "mock" else "dv-dot"
     runtime_text = html.escape(f"{mode_label} · {provider} / {model}")
-    return f"""
-    <div class="dv-hero">
-      <div class="dv-hero-top">
-        <div class="dv-brand">
-          {_LOGO_SVG_INLINE}
-          <div>
-            <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-              <h1 class="dv-title">DocVerify</h1>
-              <span class="dv-tagline-chip">Verified Clauses</span>
-            </div>
-          </div>
-        </div>
-        <div class="dv-runtime-pill">
-          <span class="{dot_cls}"></span>
-          <span>{runtime_text}</span>
-        </div>
-      </div>
-      <p class="dv-subtitle">
-        Extracts contract terms, proves every value against verbatim source text, and abstains when evidence is missing.
-      </p>
-      <div class="dv-disclaimer">Informational analysis only — does not constitute legal advice.</div>
-    </div>
-    """
+    return _compact_html(
+        f"""
+<div class="dv-hero">
+<div class="dv-hero-top">
+<div class="dv-brand">
+{_LOGO_SVG_INLINE}
+<div>
+<div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+<h1 class="dv-title">DocVerify</h1>
+<span class="dv-tagline-chip">Verified Clauses</span>
+</div>
+</div>
+</div>
+<div class="dv-runtime-pill">
+<span class="{dot_cls}"></span>
+<span>{runtime_text}</span>
+</div>
+</div>
+<p class="dv-subtitle">Extracts contract terms, proves every value against verbatim source text, and abstains when evidence is missing.</p>
+<div class="dv-disclaimer">Informational analysis only — does not constitute legal advice.</div>
+</div>
+"""
+    )
 
 
 def render_kpi_grid_html(
@@ -437,26 +444,28 @@ def render_kpi_grid_html(
     latency_ms: float,
 ) -> str:
     """Render a 4-card CSS Grid KPI strip adapting between 4x1 desktop and 2x2 mobile."""
-    return f"""
-    <div class="dv-kpi-grid">
-      <div class="dv-kpi dv-kpi-green">
-        <div class="dv-kpi-head">{_ICONS['check']} <span>Grounded</span></div>
-        <div class="dv-kpi-val">{found_cnt}</div>
-      </div>
-      <div class="dv-kpi dv-kpi-amber">
-        <div class="dv-kpi-head">{_ICONS['minus']} <span>Abstained</span></div>
-        <div class="dv-kpi-val">{abstained_cnt}</div>
-      </div>
-      <div class="dv-kpi dv-kpi-crimson">
-        <div class="dv-kpi-head">{_ICONS['alert']} <span>Review Queue</span></div>
-        <div class="dv-kpi-val">{review_cnt}</div>
-      </div>
-      <div class="dv-kpi dv-kpi-ink">
-        <div class="dv-kpi-head">{_ICONS['clock']} <span>Latency</span></div>
-        <div class="dv-kpi-val">{latency_ms:.0f} ms</div>
-      </div>
-    </div>
-    """
+    return _compact_html(
+        f"""
+<div class="dv-kpi-grid">
+<div class="dv-kpi dv-kpi-green">
+<div class="dv-kpi-head">{_ICONS['check']} <span>Grounded</span></div>
+<div class="dv-kpi-val">{found_cnt}</div>
+</div>
+<div class="dv-kpi dv-kpi-amber">
+<div class="dv-kpi-head">{_ICONS['minus']} <span>Abstained</span></div>
+<div class="dv-kpi-val">{abstained_cnt}</div>
+</div>
+<div class="dv-kpi dv-kpi-crimson">
+<div class="dv-kpi-head">{_ICONS['alert']} <span>Review Queue</span></div>
+<div class="dv-kpi-val">{review_cnt}</div>
+</div>
+<div class="dv-kpi dv-kpi-ink">
+<div class="dv-kpi-head">{_ICONS['clock']} <span>Latency</span></div>
+<div class="dv-kpi-val">{latency_ms:.0f} ms</div>
+</div>
+</div>
+"""
+    )
 
 
 def render_field_cards_html(fields: dict[str, dict[str, Any]], status_filter: str = "all") -> str:
@@ -904,7 +913,7 @@ def main() -> None:
         layout="wide",
         initial_sidebar_state="collapsed",
     )
-    st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)
+    st.markdown(_compact_html(_CUSTOM_CSS), unsafe_allow_html=True)
 
     health = _check_remote_api()
     remote_ok = health is not None
