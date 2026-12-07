@@ -1,4 +1,4 @@
-# Evaluation Report: `phase1_baseline_mock_dev`
+# Evaluation Report: `baseline_mock_dev`
 
 - **Split:** `dev` (50 documents)
 - **Provider / Model:** `mock` / `mock-baseline-v1`
@@ -8,7 +8,7 @@
 - **Grounding Rate:** 1.0000
 - **Hallucination Rate:** 0.0000
 - **Abstention Precision / Recall:** 0.6735 / 1.0000
-- **Latency (mean / p95):** 0.82 ms / 1.25 ms
+- **Latency (mean / p95):** 0.86 ms / 1.28 ms
 - **Cost (mean / total):** $0.000000 / $0.000000
 - **Total Failures Logged:** 88
 

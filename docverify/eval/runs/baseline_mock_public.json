@@ -1,5 +1,5 @@
 {
-  "run_name": "phase1_baseline_mock_public",
+  "run_name": "baseline_mock_public",
   "split": "public_samples",
   "provider": "mock",
   "model": "mock-baseline-v1",
@@ -13,8 +13,8 @@
   "hallucination_rate": 0.0385,
   "abstention_precision": 0.1923,
   "abstention_recall": 1.0,
-  "mean_latency_ms": 0.28,
-  "p95_latency_ms": 0.38,
+  "mean_latency_ms": 0.29,
+  "p95_latency_ms": 0.41,
   "mean_cost_usd": 0.0,
   "total_cost_usd": 0.0,
   "per_field": [

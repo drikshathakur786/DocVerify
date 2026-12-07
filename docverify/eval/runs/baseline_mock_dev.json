@@ -1,5 +1,5 @@
 {
-  "run_name": "phase1_baseline_mock_dev",
+  "run_name": "baseline_mock_dev",
   "split": "dev",
   "provider": "mock",
   "model": "mock-baseline-v1",
@@ -13,8 +13,8 @@
   "hallucination_rate": 0.0,
   "abstention_precision": 0.6735,
   "abstention_recall": 1.0,
-  "mean_latency_ms": 0.82,
-  "p95_latency_ms": 1.25,
+  "mean_latency_ms": 0.86,
+  "p95_latency_ms": 1.28,
   "mean_cost_usd": 0.0,
   "total_cost_usd": 0.0,
   "per_field": [
