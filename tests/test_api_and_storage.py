@@ -121,3 +121,23 @@ def test_streamlit_standalone_runtime_without_secrets(tmp_path: Path, monkeypatc
     ask_res = ui_app._ask(False, doc_id, "What is the monthly rent?")
     assert ask_res["status"] == "answered"
     assert isinstance(ui_app._list_review(False), list)
+
+    hero_html = ui_app.render_hero_html("groq", "llama-3.3-70b-versatile", "Standalone")
+    assert "DocVerify" in hero_html
+    kpi_html = ui_app.render_kpi_grid_html(5, 3, 1, 12.4)
+    assert "Grounded" in kpi_html and "12 ms" in kpi_html
+    cards_html = ui_app.render_field_cards_html(
+        {
+            "monthly_rent_inr": {
+                "status": "found",
+                "value": "<script>xss</script>",
+                "evidence_quote": "Rent quote",
+                "page": 1,
+                "confidence": 0.95,
+            },
+            "lock_in_months": {"status": "not_found", "value": None},
+        }
+    )
+    assert "<script>xss</script>" not in cards_html
+    assert "&lt;script&gt;xss&lt;/script&gt;" in cards_html
+    assert "Grounded" in cards_html and "Not Found" in cards_html
