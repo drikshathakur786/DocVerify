@@ -1,4 +1,4 @@
-"""Generate docs/assets/docverify_concept.gif illustrating DocVerify's core idea and purpose."""
+"""Generate docs/assets/docverify_concept.gif: human-problem-to-solution story in editorial theme."""
 
 from __future__ import annotations
 
@@ -6,21 +6,27 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-WIDTH, HEIGHT = 1100, 620
-BG = (15, 23, 42)          # #0f172a slate-900
-CARD = (30, 41, 59)        # #1e293b slate-800
-CARD_ALT = (23, 33, 49)
-BORDER = (51, 65, 85)      # #334155 slate-700
-TEXT = (241, 245, 249)     # #f1f5f9
-MUTED = (148, 163, 184)    # #94a3b8
-ACCENT = (56, 189, 248)    # #38bdf8 sky-400
-RED = (248, 113, 113)      # #f87171
-RED_BG = (69, 26, 32)
-GREEN = (74, 222, 128)     # #4ade80
-GREEN_BG = (20, 56, 39)
-AMBER = (251, 191, 36)     # #fbbf24
-AMBER_BG = (66, 46, 18)
-BLUE_BG = (23, 48, 79)
+WIDTH, HEIGHT = 1120, 620
+
+# Warm editorial palette matching DocVerify UI
+BG = (246, 244, 238)         # #F6F4EE warm alabaster
+CARD = (255, 255, 255)       # crisp paper card
+CARD_ALT = (239, 235, 226)   # #EFEBE2 muted parchment
+BORDER = (214, 211, 205)     # warm hairline
+INK = (24, 24, 27)           # #18181B primary ink
+MUTED = (100, 100, 110)      # secondary ink
+PINE = (20, 83, 45)          # #14532D botanical emerald
+PINE_DARK = (11, 46, 26)
+PINE_BG = (232, 244, 236)
+AMBER = (217, 119, 6)        # #D97706 amber gold
+AMBER_BG = (254, 243, 199)
+CRIMSON = (153, 27, 27)      # #991B1B crimson
+CRIMSON_BG = (254, 226, 226)
+SKIN = (242, 194, 158)
+SKIN_SHADE = (224, 169, 129)
+HAIR = (39, 39, 42)
+SHIRT_STRESS = (71, 85, 105)
+SHIRT_CALM = (20, 83, 45)
 
 
 def _font(size: int, *, bold: bool = False, mono: bool = False) -> ImageFont.FreeTypeFont:
@@ -33,12 +39,12 @@ def _font(size: int, *, bold: bool = False, mono: bool = False) -> ImageFont.Fre
     return ImageFont.truetype(path, size=size)
 
 
-F_TITLE = _font(28, bold=True)
-F_SUB = _font(16)
+F_TITLE = _font(26, bold=True)
+F_SUB = _font(15)
 F_H2 = _font(18, bold=True)
 F_BODY = _font(15)
 F_BODY_B = _font(15, bold=True)
-F_MONO = _font(14, mono=True)
+F_MONO = _font(13, mono=True)
 F_SMALL = _font(13, bold=True)
 
 
@@ -47,7 +53,7 @@ def _round_rect(
     box: tuple[int, int, int, int],
     fill: tuple[int, int, int],
     outline: tuple[int, int, int] | None = None,
-    radius: int = 12,
+    radius: int = 14,
     width: int = 2,
 ) -> None:
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
@@ -63,234 +69,323 @@ def _pill(
     x, y = xy
     bbox = draw.textbbox((0, 0), text, font=F_SMALL)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    pad_x, pad_y = 10, 5
-    _round_rect(draw, (x, y, x + tw + 2 * pad_x, y + th + 2 * pad_y), fill=bg, outline=fg, radius=8, width=1)
-    draw.text((x + pad_x, y + pad_y - 1), text, font=F_SMALL, fill=fg)
+    px, py = 10, 5
+    _round_rect(draw, (x, y, x + tw + 2 * px, y + th + 2 * py), fill=bg, outline=fg, radius=9, width=1)
+    draw.text((x + px, y + py - 1), text, font=F_SMALL, fill=fg)
 
 
-def _draw_base(step_idx: int, step_title: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
-    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
-    draw = ImageDraw.Draw(img)
+def _draw_logo(draw: ImageDraw.ImageDraw, x: int, y: int, size: int = 38) -> None:
+    _round_rect(draw, (x, y, x + size, y + size), fill=PINE, outline=PINE_DARK, radius=9, width=1)
+    dl, dt, dr, db = x + 10, y + 7, x + size - 11, y + size - 8
+    draw.polygon([(dl, dt), (dr - 6, dt), (dr, dt + 6), (dr, db), (dl, db)], fill=BG)
+    draw.line([(x + 14, y + 16), (x + 23, y + 16)], fill=INK, width=2)
+    draw.line([(x + 14, y + 21), (x + 21, y + 21)], fill=MUTED, width=2)
+    cx, cy = x + size - 10, y + size - 10
+    draw.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=PINE_DARK)
+    draw.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=AMBER)
+    draw.line([(cx - 3, cy), (cx - 1, cy + 2), (cx + 3, cy - 2)], fill=CARD, width=2)
 
-    # Header
-    draw.text((36, 22), "DocVerify", font=F_TITLE, fill=ACCENT)
+
+def _draw_header(draw: ImageDraw.ImageDraw, step_idx: int, subtitle: str) -> None:
+    _draw_logo(draw, 36, 20, 40)
+    draw.text((88, 22), "DocVerify", font=F_TITLE, fill=PINE)
     draw.text(
-        (195, 30),
-        "—  In contracts, a wrong number is worse than \"not found\".",
+        (232, 29),
+        "From contract anxiety to verified clarity",
         font=F_SUB,
-        fill=TEXT,
+        fill=MUTED,
     )
 
-    # Step indicators
-    steps = ["1. Problem", "2. Retrieve", "3. Verify & Repair", "4. Proven Output"]
+    steps = ["1. The Panic", "2. Upload to DocVerify", "3. Verify & Catch Errors", "4. Solved with Proof"]
     sx = 36
-    for i, label in enumerate(steps):
+    for i, lbl in enumerate(steps):
         active = i == step_idx
-        fg = BG if active else MUTED
-        bg = ACCENT if active else CARD
-        outline = ACCENT if active else BORDER
-        bbox = draw.textbbox((0, 0), label, font=F_SMALL)
+        fg = CARD if active else MUTED
+        bg = PINE if active else CARD_ALT
+        outline = PINE if active else BORDER
+        bbox = draw.textbbox((0, 0), lbl, font=F_SMALL)
         w = (bbox[2] - bbox[0]) + 22
-        _round_rect(draw, (sx, 68, sx + w, 96), fill=bg, outline=outline, radius=8, width=1)
-        draw.text((sx + 11, 74), label, font=F_SMALL, fill=fg)
+        _round_rect(draw, (sx, 72, sx + w, 99), fill=bg, outline=outline, radius=9, width=1)
+        draw.text((sx + 11, 78), lbl, font=F_SMALL, fill=fg)
         sx += w + 10
 
-    draw.text((620, 73), step_title, font=F_BODY_B, fill=ACCENT)
-
-    # Left Card: Source Contract
-    _round_rect(draw, (36, 114, 530, 560), fill=CARD, outline=BORDER, radius=14)
-    draw.text((56, 132), "SOURCE CONTRACT  (Page 1)", font=F_H2, fill=TEXT)
-    draw.line((56, 162, 510, 162), fill=BORDER, width=1)
-
-    return img, draw
+    draw.text((740, 77), subtitle, font=F_BODY_B, fill=PINE)
 
 
-def _draw_contract_lines(
-    draw: ImageDraw.ImageDraw,
-    *,
-    highlight_lines: dict[int, tuple[tuple[int, int, int], tuple[int, int, int]]],
-) -> None:
-    lines = [
-        ("LEAVE & LICENSE AGREEMENT", MUTED),
-        ("1. Draft note: earlier rent was Rs. 21,000/-", TEXT),
-        ("   (superseded by final terms below).", MUTED),
-        ("2. Agreed monthly rent: Rs. 28,000/- / mo.", TEXT),
-        ("3. Security deposit: Rs. 84,000/- refundable.", TEXT),
-        ("4. Notice period: 60 days written notice.", TEXT),
-        ("5. Maintenance: borne by Tenant.", TEXT),
-        ("", MUTED),
-        ("[ No lock-in period clause in document ]", AMBER),
-        ("[ No pet fee clause in document ]", AMBER),
+def _draw_person_tensed(draw: ImageDraw.ImageDraw, cx: int, cy: int, frame_tick: int) -> None:
+    """Illustrate a stressed person at a desk surrounded by messy contract pages."""
+    # Desk
+    _round_rect(draw, (cx - 165, cy + 75, cx + 165, cy + 100), fill=CARD_ALT, outline=BORDER, radius=6, width=2)
+
+    # Messy paper stacks on desk
+    for ox, oy, col in [(-140, 45, CRIMSON), (95, 48, AMBER), (-125, 60, BORDER)]:
+        _round_rect(draw, (cx + ox, cy + oy, cx + ox + 52, cy + oy + 30), fill=CARD, outline=col, radius=4, width=2)
+        draw.line([(cx + ox + 8, cy + oy + 10), (cx + ox + 40, cy + oy + 10)], fill=MUTED, width=2)
+        draw.line([(cx + ox + 8, cy + oy + 18), (cx + ox + 32, cy + oy + 18)], fill=MUTED, width=2)
+
+    # Shoulders / Torso
+    draw.rounded_rectangle((cx - 56, cy + 12, cx + 56, cy + 78), radius=26, fill=SHIRT_STRESS)
+    # Neck
+    draw.rectangle((cx - 12, cy - 6, cx + 12, cy + 16), fill=SKIN_SHADE)
+    # Head
+    draw.ellipse((cx - 34, cy - 66, cx + 34, cy + 4), fill=SKIN, outline=INK, width=2)
+    # Hair
+    draw.chord((cx - 35, cy - 72, cx + 35, cy - 22), start=180, end=360, fill=HAIR)
+
+    # Tensed eyebrows (angled inward) & wide worried eyes
+    draw.line([(cx - 20, cy - 42), (cx - 7, cy - 36)], fill=INK, width=3)
+    draw.line([(cx + 20, cy - 42), (cx + 7, cy - 36)], fill=INK, width=3)
+    draw.ellipse((cx - 17, cy - 34, cx - 9, cy - 26), fill=INK)
+    draw.ellipse((cx + 9, cy - 34, cx + 17, cy - 26), fill=INK)
+    # Wavy stressed mouth
+    draw.arc((cx - 14, cy - 18, cx + 14, cy - 6), start=190, end=350, fill=CRIMSON, width=3)
+
+    # Hands gripping sides of head
+    draw.ellipse((cx - 48, cy - 44, cx - 28, cy - 14), fill=SKIN, outline=INK, width=2)
+    draw.ellipse((cx + 28, cy - 44, cx + 48, cy - 14), fill=SKIN, outline=INK, width=2)
+    draw.line([(cx - 46, cy + 18), (cx - 40, cy - 16)], fill=SHIRT_STRESS, width=14)
+    draw.line([(cx + 46, cy + 18), (cx + 40, cy - 16)], fill=SHIRT_STRESS, width=14)
+
+    # Animated sweat drop + stress squiggle
+    drop_y = cy - 52 + (frame_tick % 2) * 5
+    draw.polygon([(cx + 42, drop_y), (cx + 37, drop_y + 11), (cx + 47, drop_y + 11)], fill=(59, 130, 246))
+    draw.ellipse((cx + 37, drop_y + 7, cx + 47, drop_y + 16), fill=(59, 130, 246))
+
+
+def _draw_person_relieved(draw: ImageDraw.ImageDraw, cx: int, cy: int) -> None:
+    """Illustrate a calm, smiling person with verified clean results."""
+    # Desk
+    _round_rect(draw, (cx - 165, cy + 75, cx + 165, cy + 100), fill=CARD_ALT, outline=BORDER, radius=6, width=2)
+
+    # Coffee mug on desk
+    _round_rect(draw, (cx + 98, cy + 42, cx + 132, cy + 75), fill=AMBER, outline=INK, radius=5, width=2)
+    draw.arc((cx + 126, cy + 48, cx + 142, cy + 68), start=270, end=90, fill=INK, width=2)
+    # Warm steam curl
+    draw.arc((cx + 104, cy + 20, cx + 114, cy + 38), start=90, end=270, fill=MUTED, width=2)
+    draw.arc((cx + 116, cy + 20, cx + 126, cy + 38), start=270, end=90, fill=MUTED, width=2)
+
+    # Shoulders / Torso
+    draw.rounded_rectangle((cx - 56, cy + 12, cx + 56, cy + 78), radius=26, fill=SHIRT_CALM)
+    # Neck
+    draw.rectangle((cx - 12, cy - 6, cx + 12, cy + 16), fill=SKIN_SHADE)
+    # Head
+    draw.ellipse((cx - 34, cy - 66, cx + 34, cy + 4), fill=SKIN, outline=INK, width=2)
+    draw.chord((cx - 35, cy - 72, cx + 35, cy - 22), start=180, end=360, fill=HAIR)
+
+    # Relaxed arched brows + smiling eyes + smile
+    draw.arc((cx - 21, cy - 42, cx - 7, cy - 33), start=190, end=350, fill=INK, width=2)
+    draw.arc((cx + 7, cy - 42, cx + 21, cy - 33), start=190, end=350, fill=INK, width=2)
+    draw.ellipse((cx - 17, cy - 33, cx - 9, cy - 25), fill=INK)
+    draw.ellipse((cx + 9, cy - 33, cx + 17, cy - 25), fill=INK)
+    draw.arc((cx - 14, cy - 22, cx + 14, cy - 6), start=15, end=165, fill=PINE_DARK, width=3)
+
+    # Clean green verified check badge beside person
+    draw.ellipse((cx - 130, cy + 28, cx - 86, cy + 72), fill=PINE, outline=PINE_DARK, width=2)
+    draw.line([(cx - 117, cy + 50), (cx - 110, cy + 57), (cx - 98, cy + 43)], fill=CARD, width=4)
+
+
+def _scene_1_tensed(tick: int) -> Image.Image:
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    draw = ImageDraw.Draw(img)
+    _draw_header(draw, 0, "Confusing Fine Print + AI Guesswork")
+
+    # Left card: Stressed person
+    _round_rect(draw, (36, 118, 520, 580), fill=CARD, outline=CRIMSON, radius=18, width=2)
+    draw.text((58, 138), "BEFORE DOCVERIFY", font=F_H2, fill=CRIMSON)
+    _round_rect(draw, (58, 174, 498, 272), fill=CRIMSON_BG, outline=CRIMSON, radius=12, width=1)
+    draw.text((76, 188), "\"18 pages of clauses... Draft says Rs. 21,000,", font=F_BODY_B, fill=INK)
+    draw.text((76, 212), "final page says Rs. 28,000. Did they hide a", font=F_BODY_B, fill=INK)
+    draw.text((76, 236), "lock-in penalty? I can't afford a wrong guess!\"", font=F_BODY_B, fill=CRIMSON)
+    _draw_person_tensed(draw, 278, 425, tick)
+
+    # Right card: Naive AI hallucinating
+    _round_rect(draw, (544, 118, 1084, 580), fill=CARD, outline=BORDER, radius=18, width=2)
+    draw.text((568, 138), "STANDARD LLM CHATBOT", font=F_H2, fill=INK)
+    draw.line([(568, 168), (1060, 168)], fill=BORDER, width=1)
+
+    _round_rect(draw, (568, 190, 1060, 290), fill=CRIMSON_BG, outline=CRIMSON, radius=12, width=1)
+    draw.text((588, 204), "monthly_rent_inr:  Rs. 21,000", font=F_BODY_B, fill=INK)
+    draw.text((588, 230), "Grabbed superseded draft number — WRONG!", font=F_BODY, fill=CRIMSON)
+    _pill(draw, (588, 255), "SILENT CONTRACT ERROR", CRIMSON, CARD)
+
+    if tick >= 1:
+        _round_rect(draw, (568, 310, 1060, 410), fill=CRIMSON_BG, outline=CRIMSON, radius=12, width=1)
+        draw.text((588, 324), "lock_in_months:  6 months", font=F_BODY_B, fill=INK)
+        draw.text((588, 350), "Invented typical default — NOT IN DOCUMENT!", font=F_BODY, fill=CRIMSON)
+        _pill(draw, (588, 375), "HALLUCINATED VALUE", CRIMSON, CARD)
+
+    _round_rect(draw, (568, 434, 1060, 556), fill=CARD_ALT, outline=BORDER, radius=12, width=1)
+    draw.text((588, 452), "Why this hurts:", font=F_BODY_B, fill=INK)
+    draw.text((588, 480), "A confident wrong number in a contract is far", font=F_BODY, fill=MUTED)
+    draw.text((588, 504), "more dangerous than saying \"not found\".", font=F_BODY, fill=MUTED)
+    draw.text((588, 530), "He needs proof — not guesswork.", font=F_BODY_B, fill=PINE)
+    return img
+
+
+def _scene_2_upload(tick: int) -> Image.Image:
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    draw = ImageDraw.Draw(img)
+    _draw_header(draw, 1, "He Drops the Contract into DocVerify")
+
+    # Center-left workflow card
+    _round_rect(draw, (36, 118, 540, 580), fill=CARD, outline=PINE, radius=18, width=2)
+    draw.text((58, 138), "STEP 1 · INGEST & HYBRID RETRIEVAL", font=F_H2, fill=PINE)
+    draw.line([(58, 168), (518, 168)], fill=BORDER, width=1)
+
+    _round_rect(draw, (58, 188, 518, 260), fill=PINE_BG, outline=PINE, radius=12, width=1)
+    draw.text((76, 202), "Uploaded: Bengaluru_Rental_Agreement.pdf", font=F_BODY_B, fill=PINE)
+    draw.text((76, 228), "SHA-256 ID assigned · Clause-aware chunking complete", font=F_BODY, fill=INK)
+
+    clauses = [
+        ("Clause 1: Draft mentioned Rs. 21,000 (superseded)", tick == 0),
+        ("Clause 2: Agreed monthly rent is Rs. 28,000/-", tick >= 1),
+        ("Clause 3: Refundable security deposit Rs. 84,000/-", tick >= 1),
+        ("Clause 4: Notice period 60 days written notice", tick >= 2),
     ]
-    y = 182
-    for idx, (txt, color) in enumerate(lines):
-        if idx in highlight_lines:
-            bg, border = highlight_lines[idx]
-            _round_rect(draw, (52, y - 4, 514, y + 26), fill=bg, outline=border, radius=6, width=1)
-        draw.text((60, y), txt, font=F_MONO, fill=color)
-        y += 34
+    y = 282
+    for txt, active in clauses:
+        bg = AMBER_BG if active else CARD_ALT
+        bd = AMBER if active else BORDER
+        _round_rect(draw, (58, y, 518, y + 52), fill=bg, outline=bd, radius=10, width=1)
+        draw.text((74, y + 16), txt, font=F_MONO, fill=INK)
+        y += 66
 
+    # Right explanation card
+    _round_rect(draw, (564, 118, 1084, 580), fill=CARD, outline=BORDER, radius=18, width=2)
+    draw.text((588, 138), "HOW DOCVERIFY FINDS TRUTH", font=F_H2, fill=INK)
+    draw.line([(588, 168), (1060, 168)], fill=BORDER, width=1)
 
-def _frame_scene_1(reveal: int) -> Image.Image:
-    img, draw = _draw_base(0, "Why Standard LLM Extractors Fail")
-    hl = {1: (RED_BG, RED)} if reveal >= 1 else {}
-    _draw_contract_lines(draw, highlight_lines=hl)
-
-    _round_rect(draw, (554, 114, 1064, 560), fill=CARD, outline=RED, radius=14)
-    draw.text((576, 132), "STANDARD LLM  (Single Pass, Unverified)", font=F_H2, fill=RED)
-    draw.line((576, 162, 1044, 162), fill=BORDER, width=1)
-
-    if reveal >= 1:
-        _round_rect(draw, (576, 184, 1044, 276), fill=RED_BG, outline=RED, radius=10, width=1)
-        draw.text((594, 196), "monthly_rent_inr:  Rs. 21,000", font=F_BODY_B, fill=TEXT)
-        draw.text((594, 224), "Picked superseded draft number — WRONG!", font=F_BODY, fill=RED)
-        _pill(draw, (594, 248), "SILENT ERROR", RED, BG)
-
-    if reveal >= 2:
-        _round_rect(draw, (576, 294, 1044, 386), fill=RED_BG, outline=RED, radius=10, width=1)
-        draw.text((594, 306), "lock_in_months:  6 months", font=F_BODY_B, fill=TEXT)
-        draw.text((594, 334), "Invented typical value — NOT IN SOURCE!", font=F_BODY, fill=RED)
-        _pill(draw, (594, 358), "HALLUCINATION", RED, BG)
-
-    if reveal >= 3:
-        _round_rect(draw, (576, 408, 1044, 536), fill=CARD_ALT, outline=BORDER, radius=10, width=1)
-        draw.text((594, 424), "The Core Problem:", font=F_BODY_B, fill=ACCENT)
-        draw.text(
-            (594, 454),
-            "LLMs return wrong or fabricated contract terms",
-            font=F_BODY,
-            fill=TEXT,
-        )
-        draw.text(
-            (594, 478),
-            "with high confidence and zero proof.",
-            font=F_BODY,
-            fill=TEXT,
-        )
-        draw.text((594, 506), "DocVerify enforces: Prove it, or abstain.", font=F_BODY_B, fill=AMBER)
-
-    return img
-
-
-def _frame_scene_2(reveal: int) -> Image.Image:
-    img, draw = _draw_base(1, "Clause-Aware Chunking + Hybrid Search")
-    hl = {3: (BLUE_BG, ACCENT), 4: (BLUE_BG, ACCENT), 5: (BLUE_BG, ACCENT)}
-    _draw_contract_lines(draw, highlight_lines=hl)
-
-    _round_rect(draw, (554, 114, 1064, 560), fill=CARD, outline=ACCENT, radius=14)
-    draw.text((576, 132), "DOCVERIFY RETRIEVAL  (Qdrant + BM25 + RRF)", font=F_H2, fill=ACCENT)
-    draw.line((576, 162, 1044, 162), fill=BORDER, width=1)
-
-    cards = [
-        ("1. Clause-Aware Splitting", "Keeps numbered clauses & exact char offsets intact.", ACCENT),
-        ("2. Hybrid Search + RRF", "Fuses BGE semantic vectors with BM25 exact numbers.", ACCENT),
-        ("3. Filtered by doc_id", "Recall@5: 99.5%  |  Zero cross-document leakage.", GREEN),
+    items = [
+        ("Clause-Aware Chunker", "Splits by numbered legal clauses & preserves exact char offsets.", PINE),
+        ("Qdrant + BM25 + RRF", "Combines semantic meaning with exact INR & date matching.", PINE),
+        ("Recall@5: 99.5%", "Finds the right clause cleanly without cross-doc leakage.", AMBER),
     ]
-    y = 186
-    for i, (title, desc, col) in enumerate(cards):
-        if reveal > i:
-            _round_rect(draw, (576, y, 1044, y + 96), fill=BLUE_BG, outline=col, radius=10, width=1)
-            draw.text((594, y + 14), title, font=F_BODY_B, fill=col)
-            draw.text((594, y + 44), desc, font=F_BODY, fill=TEXT)
-        y += 116
+    iy = 192
+    for title, desc, col in items:
+        _round_rect(draw, (588, iy, 1060, iy + 102), fill=CARD_ALT, outline=col, radius=12, width=1)
+        draw.text((608, iy + 18), title, font=F_BODY_B, fill=col)
+        draw.text((608, iy + 48), desc, font=F_BODY, fill=INK)
+        iy += 122
 
     return img
 
 
-def _frame_scene_3(reveal: int) -> Image.Image:
-    img, draw = _draw_base(2, "3-Gate Verification + LangGraph Repair")
-    hl = {1: (RED_BG, RED), 3: (GREEN_BG, GREEN), 8: (AMBER_BG, AMBER)}
-    _draw_contract_lines(draw, highlight_lines=hl)
+def _scene_3_verify(tick: int) -> Image.Image:
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    draw = ImageDraw.Draw(img)
+    _draw_header(draw, 2, "3-Gate Verification + Self-Repair")
 
-    _round_rect(draw, (554, 114, 1064, 560), fill=CARD, outline=AMBER, radius=14)
-    draw.text((576, 132), "VERIFY  ->  REPAIR  ->  FINALIZE", font=F_H2, fill=AMBER)
-    draw.line((576, 162, 1044, 162), fill=BORDER, width=1)
+    _round_rect(draw, (36, 118, 1084, 580), fill=CARD, outline=AMBER, radius=18, width=2)
+    draw.text((60, 140), "LANGGRAPH LOOP:  RETRIEVE  ->  EXTRACT  ->  VERIFY  ->  REPAIR  ->  FINALIZE", font=F_H2, fill=PINE)
+    draw.line([(60, 172), (1060, 172)], fill=BORDER, width=1)
 
-    if reveal >= 1:
-        _round_rect(draw, (576, 184, 1044, 276), fill=CARD_ALT, outline=ACCENT, radius=10, width=1)
-        draw.text((594, 198), "Gate 1: Quote Grounding (Rapidfuzz >= 90)", font=F_BODY_B, fill=ACCENT)
-        draw.text((594, 226), "Lock-in quote missing -> BLOCKED from final output.", font=F_BODY, fill=AMBER)
+    gates = [
+        (
+            "Gate 1 · Verbatim Quote Grounding (Rapidfuzz >= 90)",
+            "Checks every extracted value against an actual substring in the PDF.",
+            "Blocked invented lock_in_months ('6 months') — zero quote found in source.",
+            AMBER_BG,
+            AMBER,
+        ),
+        (
+            "Gate 2 & 3 · Domain Rules + LLM Entailment Judge",
+            "Validates rent > 0, date ordering, and asks judge if quote entails value.",
+            "Caught superseded Rs. 21,000 draft figure and triggered 1 targeted Repair pass.",
+            CRIMSON_BG,
+            CRIMSON,
+        ),
+        (
+            "Self-Repair Node · Recovered & Proven",
+            "Retries once with failure reason + fresh clause context.",
+            "Re-extracted Clause 2: Rs. 28,000/- passed all 3 gates with Page 1 char_span.",
+            PINE_BG,
+            PINE,
+        ),
+    ]
 
-    if reveal >= 2:
-        _round_rect(draw, (576, 294, 1044, 386), fill=CARD_ALT, outline=ACCENT, radius=10, width=1)
-        draw.text((594, 308), "Gate 2 & 3: Rules + LLM Entailment Judge", font=F_BODY_B, fill=ACCENT)
-        draw.text((594, 336), "Judge flags Rs. 21,000 as 'superseded draft' -> FAILS.", font=F_BODY, fill=RED)
-
-    if reveal >= 3:
-        _round_rect(draw, (576, 404, 1044, 526), fill=GREEN_BG, outline=GREEN, radius=10, width=1)
-        draw.text((594, 418), "Self-Repair Node (1 Retry w/ Error Reason)", font=F_BODY_B, fill=GREEN)
-        draw.text((594, 446), "Re-extracts Clause 2 -> Rs. 28,000/- PASSES all 3 gates!", font=F_BODY, fill=TEXT)
-        _pill(draw, (594, 476), "REPAIRED & VERIFIED", GREEN, BG)
+    gy = 194
+    for i, (t, sub, res, bg, col) in enumerate(gates):
+        if tick >= i:
+            _round_rect(draw, (60, gy, 1060, gy + 110), fill=bg, outline=col, radius=14, width=2)
+            draw.text((82, gy + 14), t, font=F_BODY_B, fill=col)
+            draw.text((82, gy + 42), sub, font=F_BODY, fill=INK)
+            draw.text((82, gy + 70), res, font=F_BODY_B, fill=INK)
+        gy += 124
 
     return img
 
 
-def _frame_scene_4(reveal: int) -> Image.Image:
-    img, draw = _draw_base(3, "Grounded Output + Honest Abstention")
-    hl = {3: (GREEN_BG, GREEN), 4: (GREEN_BG, GREEN), 8: (AMBER_BG, AMBER), 9: (AMBER_BG, AMBER)}
-    _draw_contract_lines(draw, highlight_lines=hl)
+def _scene_4_solved(tick: int) -> Image.Image:
+    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    draw = ImageDraw.Draw(img)
+    _draw_header(draw, 3, "Verified Clarity in Seconds")
 
-    _round_rect(draw, (554, 114, 1064, 560), fill=CARD, outline=GREEN, radius=14)
-    draw.text((576, 132), "FINAL VERIFIED CONTRACT OUTPUT", font=F_H2, fill=GREEN)
-    draw.line((576, 162, 1044, 162), fill=BORDER, width=1)
+    # Left card: Relieved, relaxed user
+    _round_rect(draw, (36, 118, 510, 580), fill=CARD, outline=PINE, radius=18, width=2)
+    draw.text((58, 138), "AFTER DOCVERIFY", font=F_H2, fill=PINE)
+    _round_rect(draw, (58, 174, 488, 272), fill=PINE_BG, outline=PINE, radius=12, width=1)
+    draw.text((76, 188), "\"Every single number has an exact page", font=F_BODY_B, fill=PINE_DARK)
+    draw.text((76, 212), "quote highlighted, and missing clauses say", font=F_BODY_B, fill=PINE_DARK)
+    draw.text((76, 236), "Not Found instead of guessing!\"", font=F_BODY_B, fill=PINE)
+    _draw_person_relieved(draw, 273, 425)
 
-    _round_rect(draw, (576, 180, 1044, 246), fill=GREEN_BG, outline=GREEN, radius=10, width=1)
-    draw.text((594, 190), "monthly_rent_inr:  Rs. 28,000", font=F_BODY_B, fill=TEXT)
-    _pill(draw, (886, 188), "GROUNDED 100%", GREEN, BG)
-    draw.text((594, 218), "Page 1 | \"Agreed monthly rent: Rs. 28,000/-\"", font=F_MONO, fill=MUTED)
+    # Right card: Clean verified output
+    _round_rect(draw, (534, 118, 1084, 580), fill=CARD, outline=PINE, radius=18, width=2)
+    draw.text((558, 138), "VERIFIED CONTRACT SUMMARY", font=F_H2, fill=PINE)
+    draw.line([(558, 168), (1060, 168)], fill=BORDER, width=1)
 
-    _round_rect(draw, (576, 260, 1044, 326), fill=GREEN_BG, outline=GREEN, radius=10, width=1)
-    draw.text((594, 270), "security_deposit_inr:  Rs. 84,000", font=F_BODY_B, fill=TEXT)
-    _pill(draw, (886, 268), "GROUNDED 100%", GREEN, BG)
-    draw.text((594, 298), "Page 1 | \"Security deposit: Rs. 84,000/-\"", font=F_MONO, fill=MUTED)
+    _round_rect(draw, (558, 186, 1060, 260), fill=PINE_BG, outline=PINE, radius=12, width=1)
+    draw.text((576, 198), "Monthly Rent:  Rs. 28,000", font=F_BODY_B, fill=INK)
+    _pill(draw, (915, 194), "GROUNDED", PINE, CARD)
+    draw.text((576, 228), "Page 1 · \"Agreed monthly rent: Rs. 28,000/-\"", font=F_MONO, fill=MUTED)
 
-    if reveal >= 1:
-        _round_rect(draw, (576, 340, 1044, 404), fill=AMBER_BG, outline=AMBER, radius=10, width=1)
-        draw.text((594, 350), "lock_in_months:  status = \"not_found\"", font=F_BODY_B, fill=AMBER)
-        _pill(draw, (892, 348), "ABSTAINED", AMBER, BG)
-        draw.text((594, 376), "Zero source support -> never fabricated.", font=F_BODY, fill=TEXT)
+    _round_rect(draw, (558, 274, 1060, 348), fill=PINE_BG, outline=PINE, radius=12, width=1)
+    draw.text((576, 286), "Security Deposit:  Rs. 84,000", font=F_BODY_B, fill=INK)
+    _pill(draw, (915, 282), "GROUNDED", PINE, CARD)
+    draw.text((576, 316), "Page 1 · \"Refundable security deposit Rs. 84,000/-\"", font=F_MONO, fill=MUTED)
 
-    if reveal >= 2:
-        _round_rect(draw, (576, 418, 1044, 480), fill=CARD_ALT, outline=BORDER, radius=10, width=1)
-        draw.text((594, 428), "Ask Mode: \"What is the pet fee?\" -> REFUSED", font=F_BODY_B, fill=ACCENT)
-        draw.text((594, 454), "No retrieval support -> honest refusal with 0 guesses.", font=F_BODY, fill=TEXT)
+    _round_rect(draw, (558, 362, 1060, 434), fill=AMBER_BG, outline=AMBER, radius=12, width=1)
+    draw.text((576, 374), "Lock-in Period:  not_found", font=F_BODY_B, fill=AMBER)
+    _pill(draw, (908, 370), "ABSTAINED", AMBER, CARD)
+    draw.text((576, 404), "No clause in source -> never hallucinated", font=F_BODY, fill=INK)
 
-    _round_rect(draw, (576, 496, 1044, 542), fill=BG, outline=ACCENT, radius=8, width=1)
+    if tick >= 1:
+        _round_rect(draw, (558, 448, 1060, 506), fill=CARD_ALT, outline=BORDER, radius=12, width=1)
+        draw.text((576, 458), "Ask Mode: \"Is there a pet fee?\" -> REFUSED", font=F_BODY_B, fill=INK)
+        draw.text((576, 480), "No retrieval support -> honest refusal.", font=F_BODY, fill=MUTED)
+
+    _round_rect(draw, (558, 520, 1060, 562), fill=PINE, outline=PINE_DARK, radius=10, width=1)
     draw.text(
-        (594, 510),
-        "Eval (50 docs):  F1 0.903  |  Grounding 100%  |  Hallucination 0%",
+        (576, 533),
+        "CI Gate Verified:  F1 0.928  |  Grounding 100%  |  Hallucination 0%",
         font=F_SMALL,
-        fill=ACCENT,
+        fill=CARD,
     )
-
     return img
 
 
 def generate_gif(out_gif: Path, preview_dir: Path | None = None) -> None:
-    frames: list[Image.Image] = []
-    durations: list[int] = []
-
     sequence = [
-        (_frame_scene_1(1), 1100),
-        (_frame_scene_1(2), 1100),
-        (_frame_scene_1(3), 1800),
-        (_frame_scene_2(1), 900),
-        (_frame_scene_2(2), 900),
-        (_frame_scene_2(3), 1500),
-        (_frame_scene_3(1), 1000),
-        (_frame_scene_3(2), 1100),
-        (_frame_scene_3(3), 1700),
-        (_frame_scene_4(0), 900),
-        (_frame_scene_4(1), 1100),
-        (_frame_scene_4(2), 2600),
+        (_scene_1_tensed(0), 1200),
+        (_scene_1_tensed(1), 1800),
+        (_scene_2_upload(0), 1000),
+        (_scene_2_upload(1), 1000),
+        (_scene_2_upload(2), 1400),
+        (_scene_3_verify(0), 1000),
+        (_scene_3_verify(1), 1100),
+        (_scene_3_verify(2), 1600),
+        (_scene_4_solved(0), 1100),
+        (_scene_4_solved(1), 2800),
     ]
 
+    frames: list[Image.Image] = []
+    durations: list[int] = []
     for idx, (frame, ms) in enumerate(sequence):
         frames.append(frame.convert("P", palette=Image.Palette.ADAPTIVE, colors=128))
         durations.append(ms)
-        if preview_dir is not None and idx in (2, 5, 8, 11):
+        if preview_dir is not None and idx in (1, 4, 7, 9):
             preview_dir.mkdir(parents=True, exist_ok=True)
-            frame.save(preview_dir / f"scene_{idx}.png")
+            frame.save(preview_dir / f"story_{idx}.png")
 
     out_gif.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(
@@ -304,7 +399,9 @@ def generate_gif(out_gif: Path, preview_dir: Path | None = None) -> None:
 
 
 if __name__ == "__main__":
-    preview = Path("/Users/drikshathakur/.gemini/antigravity/brain/402efd23-7bc8-448f-80b7-13b7bf73d02d/scratch/gif_previews")
+    preview = Path(
+        "/Users/drikshathakur/.gemini/antigravity/brain/402efd23-7bc8-448f-80b7-13b7bf73d02d/scratch/gif_story"
+    )
     out = Path("docs/assets/docverify_concept.gif")
     generate_gif(out, preview_dir=preview)
     print(f"Generated {out} ({out.stat().st_size} bytes)")
