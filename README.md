@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="docs/assets/docverify_logo.svg" alt="DocVerify Logo" width="56" />
+</p>
+
 # DocVerify
 
 Extract structured terms from long contracts, prove every value against verbatim source text, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
