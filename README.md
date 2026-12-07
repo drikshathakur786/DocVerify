@@ -1,12 +1,6 @@
-<p align="left">
-  <img src="docs/assets/docverify_logo.svg" alt="DocVerify Logo" width="56" />
-</p>
-
 # DocVerify
 
 Extract structured terms from long contracts, prove every value against verbatim source quotes, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
-
-**Live App:** https://docverify-ai.streamlit.app/
 
 > **Disclaimer:** DocVerify is an informational tool only and does not provide legal advice.
 
