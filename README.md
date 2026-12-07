@@ -1,8 +1,10 @@
 # DocVerify
 
-Extract structured terms from long documents, prove every value against verbatim source text, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
+Extract structured terms from long contracts, prove every value against verbatim source text, abstain when evidence is missing, and measure reliability with an automated evaluation harness.
 
 > **Disclaimer:** DocVerify is an informational tool only and does not provide legal advice.
+
+![How DocVerify Works](docs/assets/docverify_concept.gif)
 
 ## Architecture
 
@@ -18,11 +20,11 @@ flowchart LR
     V -->|"Still Fails"| Q["Abstain / Review Queue"]
 ```
 
-- **Domain-agnostic core (`docverify/core/`):** A domain is just a Pydantic v2 schema + prompts + validators (`docverify/domains/rental/` for Indian residential rental agreements).
-- **Grounded Ask Mode:** Answers document questions with verified page/span citations or refuses if retrieval lacks support.
+- **Domain-agnostic core (`docverify/core/`):** A domain is a Pydantic v2 schema + prompts + validators (`docverify/domains/rental/` for Indian residential rental agreements).
+- **Grounded Ask Mode:** Answers document questions with verified page/span citations or refuses when retrieval lacks support.
 - **Persistence & UI:** SQLite via SQLAlchemy, FastAPI service, and Streamlit UI with source evidence highlighting and a human review queue.
 
-## Evaluation Results (`dev`, 50 synthetic agreements, offline mock mode)
+## Evaluation (`dev`, 50 synthetic agreements, offline mock mode)
 
 | Configuration | F1 | Grounding | Hallucination | Abstain P / R |
 | --- | ---: | ---: | ---: | --- |
@@ -31,7 +33,7 @@ flowchart LR
 | `pipeline_verify_no_repair` | 0.8769 | 1.0000 | 0.0000 | 0.340 / 1.000 |
 | `pipeline_hybrid_full` | **0.9028** | **1.0000** | **0.0000** | 0.393 / 1.000 |
 
-Retrieval Recall@5 on `dev` (617 queries): **0.9951** (`hybrid` MRR: **0.9250** vs `dense` 0.9026 / `bm25` 0.9138). See [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) for `KMeans` failure clustering and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system details.
+Retrieval Recall@5 on `dev` (617 queries): **0.9951** (`hybrid` MRR: **0.9250** vs `dense` 0.9026 / `bm25` 0.9138). See [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Quick Start
 
@@ -43,27 +45,24 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env   # add GROQ_API_KEY or OPENAI_API_KEY for live LLM runs
 
-# Run API & Streamlit UI
 uvicorn docverify.api.app:app --reload
 streamlit run docverify/ui/app.py
 ```
 
-### Docker Compose
+### Deploy
 
-```bash
-cp .env.example .env
-docker compose up --build
-```
-- API: `http://localhost:8000/docs`
-- UI: `http://localhost:8501`
-- Qdrant: `http://localhost:6333`
+- **Streamlit Community Cloud (fastest free demo):** Point to `docverify/ui/app.py` and add `GROQ_API_KEY` in Streamlit Secrets — the UI runs standalone in-process when no remote API URL is set.
+- **Docker / Split Production (`Render` / `Fly.io` + `Qdrant Cloud`):**
+  ```bash
+  cp .env.example .env
+  docker compose up --build
+  ```
 
-### Tests, Ablations & CI Gate
+### Checks & Eval
 
 ```bash
 ruff check .
 pytest --cov=docverify
 python -m docverify.eval.ablations --split dev --provider mock   # or --provider groq
-python -m docverify.eval.error_analysis
 python -m docverify.eval.ci_gate --split dev --limit 20
 ```
