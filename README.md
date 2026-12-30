@@ -34,7 +34,6 @@ flowchart LR
 | `pipeline_hybrid_full` | **0.9028** | **1.0000** | **0.0000** | 0.393 / 1.000 |
 
 - **Retrieval (`dev`, 617 queries):** Hybrid RRF achieves **Recall@5 0.9951** and **MRR 0.9250** (vs dense `0.9026` / BM25 `0.9138`).
-- **CI Quality Gate (`dev`, 20 docs):** **F1 0.9284**, **Grounding 1.0000**, **Hallucination 0.0000**.
 - Full analysis: [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## Quick Start
