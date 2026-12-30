@@ -24,6 +24,19 @@ flowchart LR
 - **Grounded Ask Mode:** Answers document questions with verified page/span citations or refuses when retrieval lacks support.
 - **Persistence & UI:** SQLite via SQLAlchemy, FastAPI service, and a responsive editorial Streamlit UI with source evidence highlighting and a human review queue.
 
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Language & Validation** | Python 3.11+, Pydantic v2, `pydantic-settings`, `httpx` |
+| **Orchestration & Verification** | LangGraph, Rapidfuzz |
+| **Document Parsing** | PyMuPDF, `pdfplumber` |
+| **Hybrid Retrieval & Embeddings** | Qdrant, `rank-bm25`, `sentence-transformers` (`BAAI/bge-small-en-v1.5`) |
+| **LLM Providers** | Groq (`llama-3.3-70b-versatile`), Gemini, OpenAI, offline `mock` mode |
+| **API, Storage & UI** | FastAPI, Uvicorn, SQLAlchemy 2.0, SQLite, Streamlit |
+| **Evaluation & Analysis** | `pandas`, `numpy`, `scikit-learn` (`KMeans`), `matplotlib` |
+| **Infra & Tooling** | Docker, Docker Compose, GitHub Actions, `pytest`, `ruff` |
+
 ## Evaluation (`dev`, 50 synthetic agreements, offline mock mode)
 
 | Configuration | F1 | Grounding | Hallucination | Abstain P / R |
